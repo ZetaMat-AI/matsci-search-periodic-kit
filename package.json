@@ -1,6 +1,6 @@
 {
   "name": "@gnosys/matsci-search-periodic-kit",
-  "version": "0.0.11",
+  "version": "0.1.0",
   "description": "Extracted search bar and periodic table component library from matsci-ui",
   "author": "hyacinth",
   "type": "module",
@@ -70,10 +70,7 @@
     "react-dom": ">=18 <20"
   },
   "dependencies": {
-    "@radix-ui/react-dropdown-menu": "^2.1.16",
-    "@radix-ui/react-popover": "^1.1.15",
-    "@radix-ui/react-slot": "^1.2.4",
-    "@radix-ui/react-tooltip": "^1.2.8",
+    "@base-ui/react": "^1.9.0",
     "clsx": "^2.1.1",
     "lucide-react": "^0.511.0"
   },

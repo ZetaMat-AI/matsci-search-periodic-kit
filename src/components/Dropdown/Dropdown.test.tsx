@@ -30,8 +30,9 @@ describe('Dropdown', () => {
     await user.click(screen.getByRole('button', { name: /Items/i }));
 
     expect(container.querySelector('.ms-dropdown')).toHaveClass('ms-is-up');
-    expect(document.body.querySelector('.ms-dropdown-menu')).toBeInTheDocument();
     expect(await screen.findByText('One')).toBeInTheDocument();
+    // Base UI 的 Portal 在打开后的下一帧才挂载，先等内容出现再断言容器。
+    expect(document.body.querySelector('.ms-dropdown-menu')).toBeInTheDocument();
     expect(screen.getByText('Two')).toBeInTheDocument();
   });
 });

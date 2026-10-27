@@ -1,7 +1,6 @@
-import * as Popover from '@radix-ui/react-popover';
+import { Popover } from '@base-ui/react/popover';
 import clsx from 'clsx';
 import { type CSSProperties, type ReactNode, type RefObject, useLayoutEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
 
 interface AnchoredPopoverProps {
   anchorRef: RefObject<HTMLElement | null>;
@@ -53,33 +52,32 @@ export const AnchoredPopover = ({
     return () => observer.disconnect();
   }, [anchorRef, matchAnchorWidth, open]);
 
-  if (typeof document === 'undefined' || !anchorRef.current) {
+  if (typeof document === 'undefined') {
     return null;
   }
 
   return (
     <Popover.Root modal={false} open={open} onOpenChange={onOpenChange}>
-      {createPortal(
-        <Popover.Anchor asChild>
-          <span aria-hidden="true" className="ms-overlay-anchor" />
-        </Popover.Anchor>,
-        anchorRef.current
-      )}
       <Popover.Portal>
-        <Popover.Content
-          className={clsx(className)}
+        <Popover.Positioner
           align="start"
+          anchor={anchorRef}
+          className="ms-overlay-positioner"
           collisionPadding={8}
           side="bottom"
           sideOffset={sideOffset}
-          style={contentStyle}
-          onOpenAutoFocus={(event) => event.preventDefault()}
-          onCloseAutoFocus={(event) => event.preventDefault()}
         >
-          <div className={clsx(contentClassName)} role="presentation">
-            {children}
-          </div>
-        </Popover.Content>
+          <Popover.Popup
+            className={clsx(className)}
+            finalFocus={false}
+            initialFocus={false}
+            style={contentStyle}
+          >
+            <div className={clsx(contentClassName)} role="presentation">
+              {children}
+            </div>
+          </Popover.Popup>
+        </Popover.Positioner>
       </Popover.Portal>
     </Popover.Root>
   );

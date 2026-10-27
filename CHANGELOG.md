@@ -2,6 +2,27 @@
 
 All notable changes to this package will be documented in this file.
 
+## 0.1.0 - 2026-10-27
+
+Package: `@gnosys/matsci-search-periodic-kit`
+
+- feat!: 底层原语从 Radix UI 迁移到 Base UI（`@base-ui/react`），移除全部 `@radix-ui/*` 依赖，修复 React 19 下 `element.ref` 警告
+- fix(materials-input): 修复移除周期表元素时的化学式处理逻辑
+- build(prepare-style-assets): 生成发布用的根目录style.css入口文件
+- fix(materials-input): 修复从元素周期表添加元素时化学式计量比丢失的问题
+- feat(selectable-table): 新增周期表参考轴配置并优化样式打包
+- feat(materials-input): 支持自定义周期表输入类型与选项
+- docs(readme): 补充并更新项目介绍、安装提示与贡献指南
+- chore: 移除敏感的.npmrc文件并更新.gitignore
+- refactor(components): 重命名材料ID输入枚举MPID为MID，保留公开值mId
+- feat: 发布v0.0.5，新增配置Material ID自动检测前缀的功能
+- feat(MaterialsInput): 新增materialIdPrefixes配置以支持自定义材料ID前缀的自动识别
+- chore(package): 发布v0.0.4版本并更新变更日志
+- feat(package, tooltip): 新增Tooltip组件，发布v0.0.3版本
+- feat(package, tooltip): 开放Tooltip组件入口，完善包的样式与发布配置
+- feat: 初始化材料科学搜索与周期表组件库
+
+
 ## 0.0.11 - 2026-09-16
 
 Package: `@gnosys/matsci-search-periodic-kit`

@@ -18,7 +18,7 @@
   z-index: var(--ms-z-floating, 1000);
 }
 
-:where(.msp-theme, .msp-root, .ms-theme) .ms-dropdown-menu[data-state='open'] {
+:where(.msp-theme, .msp-root, .ms-theme) .ms-dropdown-menu[data-open] {
   animation: ms-dropdown-fade-in 140ms ease-out;
 }
 

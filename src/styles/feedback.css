@@ -26,7 +26,12 @@
 .msp-tooltip .ms-tooltip-arrow,
 .msp-tooltip.ms-tooltip + .ms-tooltip-arrow,
 .msp-tooltip.ms-tooltip .ms-tooltip-arrow {
-  fill: rgba(54, 54, 54, 0.95);
+  /* Base UI 的 Arrow 是 div（不是 SVG），用背景色画出小三角。 */
+  width: 8px;
+  height: 8px;
+  background: rgba(54, 54, 54, 0.95);
+  transform: rotate(45deg);
+  border-radius: 1px;
 }
 
 @keyframes ms-tooltip-fade-in {

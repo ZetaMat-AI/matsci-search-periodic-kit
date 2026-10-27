@@ -186,7 +186,7 @@
 
 .ms-autocomplete .ms-dropdown-content {
   border-radius: 0 0 5px 5px;
-  max-height: min(320px, var(--radix-popover-content-available-height, 320px));
+  max-height: min(320px, var(--available-height, 320px));
 }
 
 .ms-input-help-menu {
@@ -195,7 +195,7 @@
   padding: 1rem;
   border: 1px solid #eee;
   border-radius: 0 0 5px 5px;
-  max-height: min(200px, var(--radix-popover-content-available-height, 200px));
+  max-height: min(200px, var(--available-height, 200px));
   overflow: auto;
   box-shadow: var(--ms-shadow-floating, var(--ms-shadow-surface));
 }
