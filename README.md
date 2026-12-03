@@ -1,66 +1,72 @@
-# matsci-search-periodic-kit
+# @zetamat-ai/matsci-search-periodic-kit
 
-`@zetamat-ai/matsci-search-periodic-kit` 是从 `matsci-ui` 中抽离出来的搜索栏与元素周期表组件包。
+[English](./README.md) | [中文](./README.zh-CN.md)
 
-## GitHub Overview
+[![npm version](https://img.shields.io/npm/v/%40zetamat-ai%2Fmatsci-search-periodic-kit.svg)](https://www.npmjs.com/package/@zetamat-ai/matsci-search-periodic-kit)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
-`matsci-search-periodic-kit` is a reusable search bar and periodic table toolkit for materials search workflows. It is designed for host applications that need formula, element, chemical system, or material ID input together with an interactive periodic table.
+`@zetamat-ai/matsci-search-periodic-kit` is an open-source React search bar and interactive periodic table component library built for materials science search workflows.
 
-If this project is useful to you, welcome to star the repository and open pull requests. Contributions for bug fixes, docs, and especially internationalization support are welcome.
+## Overview
 
-## Package Availability
+`matsci-search-periodic-kit` provides reusable UI building blocks for host applications that need chemical formula, element list, chemical system, SMILES, or material ID input paired with an interactive periodic table.
 
-This package is currently not published to the public npm registry. It is only used inside our team's private registry and internal projects for now.
+If you find this project helpful, please consider giving it a **Star** on [GitHub](https://github.com/ZetaMat-AI/matsci-search-periodic-kit) — **Issues** and **Pull Requests** are always welcome!
 
-If you want to use it outside our internal environment, you need to build and pack it locally first, then consume the generated tarball in your own project.
+Ideal use cases:
 
-Typical local packaging flow:
+- Materials search bars supporting chemical formula, element sets, chemical systems, material IDs, and SMILES
+- Standalone interactive periodic tables with multiple layout modes
+- Integrated "search input + periodic table selection" workflows
+- Lightweight, subpath-importable components with scoped CSS tokens for easy host theming
 
-```bash
-pnpm install
-pnpm build
-pnpm pack
-```
+## Origin and Acknowledgements
 
-它适合以下场景：
+`@zetamat-ai/matsci-search-periodic-kit` (along with its companion package [`@zetamat-ai/matsci-crystal-viewer-kit`](https://github.com/ZetaMat-AI/matsci-crystal-viewer-kit)) was extracted independently from `matsci-ui`. `matsci-ui` itself was upgraded and optimized from [materialsproject/mp-react-components](https://github.com/materialsproject/mp-react-components), maintained by the Materials Project team.
 
-- 需要支持化学式、元素列表、化学体系、MID 等输入方式的材料搜索框
-- 需要独立可交互的元素周期表
-- 需要“搜索输入 + 周期表选择”组合工作流
-- 需要较轻量、样式边界清晰、便于宿主覆盖的 CSS
+This package largely preserves the visual style and component API conventions of Materials Project while introducing performance optimizations and modern frontend adaptations, including:
 
-## 安装
+- engineering modernization for React 18/19, TypeScript, ESM, Base UI primitives, and standalone npm delivery
+- clean subpath entry points (`searchbar`, `periodic-table`, `composite`, `tooltip`) for smaller host bundles
+- scoped CSS custom properties (no global `:root` pollution and no Less build requirement)
+- interaction refinements, formula parsing improvements, and automated Vitest regression coverage
 
-如果你已经接入团队内部私有 registry，可以按下面的包名安装。  
-如果没有接入，需要先在本地自行打包后再使用。
+We extend our sincere gratitude to the **Materials Project team** and all contributors to [`mp-react-components`](https://github.com/materialsproject/mp-react-components) for their pioneering open-source work in materials science UI. Upstream copyright notices, license terms, and usage boundaries remain governed by the upstream repository.
+
+## Installation
+
+Install from the public npm registry:
 
 ```bash
 pnpm add @zetamat-ai/matsci-search-periodic-kit
+# or
+npm install @zetamat-ai/matsci-search-periodic-kit
 ```
 
-Peer Dependencies：
+Peer dependencies:
 
 - `react >=18 <20`
 - `react-dom >=18 <20`
 
-## 组件面
+## Public Components
 
-稳定的一层对外组件包括：
+Primary high-level components:
 
-- `SearchBar`：仅搜索输入框
-- `PeriodicTable`：独立元素周期表
-- `SearchBarWithPeriodicTable`：搜索输入与周期表组合
-- `Tooltip`：独立 Tooltip 原语
+- `SearchBar`: standalone materials search input
+- `PeriodicTable`: standalone interactive periodic table
+- `SearchBarWithPeriodicTable`: integrated search input + periodic table composite
+- `Tooltip`: standalone tooltip primitive
 
-如果你需要更细粒度的集成，也可以使用较底层的导出，例如：
+Lower-level exports for fine-grained integration:
 
 - `MaterialsInput`
 - `SelectableTable`
 - `PeriodicTableModeSwitcher`
 
-## 快速开始
+## Quick Start
 
-组合搜索 + 周期表：
+### Composite Search Bar + Periodic Table
 
 ```tsx
 import { useState } from 'react';
@@ -89,7 +95,7 @@ export function Example() {
         MaterialsInputType.MID,
       ]}
       materialIdPrefixes={['mp-', 'mvc-', 'custom-']}
-      placeholder="搜索材料"
+      placeholder="Search materials"
       showTypeDropdown
       showSubmitButton
     />
@@ -97,7 +103,7 @@ export function Example() {
 }
 ```
 
-仅搜索输入：
+### Standalone Search Bar
 
 ```tsx
 import { SearchBar } from '@zetamat-ai/matsci-search-periodic-kit/searchbar';
@@ -106,12 +112,14 @@ import '@zetamat-ai/matsci-search-periodic-kit/styles/primitives.css';
 import '@zetamat-ai/matsci-search-periodic-kit/styles/searchbar.css';
 ```
 
-独立周期表：
+### Standalone Periodic Table
 
 ```tsx
 import { useState } from 'react';
-import { PeriodicTable } from '@zetamat-ai/matsci-search-periodic-kit/periodic-table';
-import { TableLayout } from '@zetamat-ai/matsci-search-periodic-kit/periodic-table';
+import {
+  PeriodicTable,
+  TableLayout,
+} from '@zetamat-ai/matsci-search-periodic-kit/periodic-table';
 import '@zetamat-ai/matsci-search-periodic-kit/styles/tokens.css';
 import '@zetamat-ai/matsci-search-periodic-kit/styles/primitives.css';
 import '@zetamat-ai/matsci-search-periodic-kit/styles/periodic-table.css';
@@ -125,16 +133,18 @@ export function PeriodicTableExample() {
       forceTableLayout={TableLayout.FULL}
       maxElementSelectable={6}
       onStateChange={(nextState) => {
-        setEnabledElements(Array.isArray(nextState) ? nextState : nextState.enabledElements);
+        setEnabledElements(
+          Array.isArray(nextState) ? nextState : nextState.enabledElements
+        );
       }}
     />
   );
 }
 ```
 
-## 输入模式
+## Input & Layout Modes
 
-常见输入类型：
+Common input types (`MaterialsInputType`):
 
 - `MaterialsInputType.FORMULA`
 - `MaterialsInputType.ELEMENTS`
@@ -144,31 +154,30 @@ export function PeriodicTableExample() {
 - `MaterialsInputType.MOLECULE_FORMULA`
 - `MaterialsInputType.TEXT`
 
-`materialIdPrefixes` 只用于自动识别并切换到 `MaterialsInputType.MID`，不会作为
-Material ID 模式本身的输入校验；显式选择 Material ID 后，前缀限制应由宿主侧处理。
+> Note: `materialIdPrefixes` is only used to auto-detect and switch to `MaterialsInputType.MID`; it does not act as a strict validator once Material ID mode is explicitly selected. Prefix validation should be enforced by the host application.
 
-常见周期表交互模式：
+Common periodic table interaction modes (`PeriodicTableMode`):
 
-- `PeriodicTableMode.NONE`：只显示搜索输入框
-- `PeriodicTableMode.TOGGLE`：点击按钮展开/收起周期表
-- `PeriodicTableMode.FOCUS`：将周期表作为持续可见的编辑面板
+- `PeriodicTableMode.NONE`: search input only
+- `PeriodicTableMode.TOGGLE`: expand/collapse periodic table via button
+- `PeriodicTableMode.FOCUS`: keep periodic table visible as an active editor panel
 
-常见周期表布局：
+Common periodic table layouts (`TableLayout`):
 
 - `TableLayout.FULL`
 - `TableLayout.COMPACT`
 - `TableLayout.MINI`
 - `TableLayout.MAP`
 
-## 样式使用方式
+## Styling & Theming
 
-完整样式入口：
+Full stylesheet entry point:
 
 ```ts
 import '@zetamat-ai/matsci-search-periodic-kit/style.css';
 ```
 
-按需样式入口：
+Granular stylesheet entry points:
 
 - `@zetamat-ai/matsci-search-periodic-kit/styles/tokens.css`
 - `@zetamat-ai/matsci-search-periodic-kit/styles/primitives.css`
@@ -176,13 +185,13 @@ import '@zetamat-ai/matsci-search-periodic-kit/style.css';
 - `@zetamat-ai/matsci-search-periodic-kit/styles/periodic-table.css`
 - `@zetamat-ai/matsci-search-periodic-kit/styles/composite.css`
 
-这个包的设计 token 不会写到全局 `:root`，而是作用在自己的根节点上。你可以在这些选择器上覆盖变量：
+Design tokens are scoped to package root selectors rather than global `:root`. Override CSS custom properties on:
 
 - `.msp-theme`
 - `.msp-root`
 - `.msp-tooltip`
 
-常用覆盖锚点：
+Common `data-slot` override hooks:
 
 - `data-slot="search-shell"`
 - `data-slot="periodic-panel"`
@@ -190,7 +199,7 @@ import '@zetamat-ai/matsci-search-periodic-kit/style.css';
 - `data-slot="periodic-grid"`
 - `data-slot="tooltip"`
 
-宿主样式覆盖示例：
+Example host styling override:
 
 ```css
 .msp-theme {
@@ -203,40 +212,35 @@ import '@zetamat-ai/matsci-search-periodic-kit/style.css';
 }
 ```
 
-## 体积与接入建议
+## Bundle Size & Integration Tips
 
-如果你希望宿主侧尽量轻量：
+To keep host bundles lean:
 
-- 只用某一个能力时，优先使用子路径导入：
-  `@zetamat-ai/matsci-search-periodic-kit/searchbar`、
-  `@zetamat-ai/matsci-search-periodic-kit/periodic-table`、
-  `@zetamat-ai/matsci-search-periodic-kit/composite`、
-  `@zetamat-ai/matsci-search-periodic-kit/tooltip`
-- 样式也尽量按最小入口引入，不一定总是使用 `style.css`
-- 只有在明确需要较完整组件集时，再用根入口
+- Prefer subpath imports when only one capability is needed:
+  - `@zetamat-ai/matsci-search-periodic-kit/searchbar`
+  - `@zetamat-ai/matsci-search-periodic-kit/periodic-table`
+  - `@zetamat-ai/matsci-search-periodic-kit/composite`
+  - `@zetamat-ai/matsci-search-periodic-kit/tooltip`
+- Import only the corresponding granular CSS files instead of the full `style.css` when applicable.
+- The published tarball is ~`73 kB`, with the majority coming from the periodic table dataset (`dist/data/periodic-table/table-v2.js`), so subpath imports are the most effective bundle optimization.
 
-当前打包结果的主要特征：
+## Development Commands
 
-- tarball 大小大约 `60 kB`
-- 最大的发布模块是周期表数据文件 `dist/data/periodic-table/table-v2.js`
-- 这部分体积主要是功能性数据成本，因此实际更有效的优化方式是“按入口按需使用”，而不是在包内部继续做复杂拆分
+```bash
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm check
+pnpm storybook
+pnpm build-storybook
+pnpm release:pack
+```
 
-## 开发命令
+`prepack` is configured so `npm pack` and `npm publish` automatically build `dist`.
 
-常用命令：
+## Release
 
-- `pnpm typecheck`
-- `pnpm test`
-- `pnpm build`
-- `pnpm storybook`
-- `pnpm build-storybook`
-- `pnpm release:pack`
-
-已经配置了 `prepack`，因此 `npm pack` 和 `npm publish` 时会自动先构建 `dist`，不需要手动先跑一次 `build`。
-
-## 发布
-
-常见发布命令：
+Common release commands:
 
 ```bash
 pnpm release:prepare patch
@@ -246,32 +250,26 @@ pnpm release:publish:mirror
 pnpm release minor --notes-file ./release-notes.md
 ```
 
-- **开源版发布到 npm（`@zetamat-ai/matsci-search-periodic-kit`）**：推荐通过 GitHub Actions（`.github/workflows/publish-npm.yml`）自动发布——推送与 `package.json` 版本一致的 tag（如 `v0.1.0`）或在 Actions 页面手动触发。
-- **发布到自定义/私有镜像源**：复制 `.env.publish.example` 为 `.env.publish.local`（已被 `.gitignore` 忽略），配置 `MIRROR_REGISTRY`、`MIRROR_SCOPE`、`MIRROR_NPMRC` 后执行 `pnpm release:publish:mirror`。
-
-`release:prepare` 会做这些事：
-
-- 更新 `package.json` 里的版本号
-- 在 `CHANGELOG.md` 顶部插入一条带日期的新版本记录
-- 优先使用 `--notes` / `--notes-file`
-- 如果没有手写说明，则在可用时退回到 git commit subject 生成 changelog 条目
-
-`release:publish` 会做这些事：
-
-- 运行 `typecheck`、`test`、`build`
-- 按目标源（`--target npm` 或 `--target mirror`）通过临时目录发布，避免修改或污染仓库内的 `package.json` 与本地 `.npmrc`
-- 使用包目录内的本地 npm cache，避免全局 cache 权限问题
+- **Open-source npm release (`@zetamat-ai/matsci-search-periodic-kit`)**: Recommended via GitHub Actions (`.github/workflows/publish-npm.yml`) by pushing a version tag `v<version>` (matching `package.json`) or triggering the workflow manually.
+- **Custom/private mirror release**: Copy `.env.publish.example` to `.env.publish.local` (gitignored), configure `MIRROR_REGISTRY` / `MIRROR_SCOPE` / `MIRROR_NPMRC`, and run `pnpm release:publish:mirror`.
 
 ## Contributing
 
-欢迎提交 issue 和 PR。
+We warmly welcome **Stars**, **Issues**, and **Pull Requests**!
 
-适合直接贡献的方向包括：
+If you enjoy using this package or find it useful in your research or product, please star the [GitHub repository](https://github.com/ZetaMat-AI/matsci-search-periodic-kit) to support the project.
 
-- bug 修复
-- 文档改进
-- 示例补充
-- 交互与可访问性优化
-- 国际化与多语言支持
+Useful contribution areas include:
 
-如果你计划引入较大的行为变更，建议先在 issue 里说明目标、约束和兼容性影响。
+- bug fixes and regression tests
+- documentation improvements and live examples
+- accessibility and interaction polish
+- performance enhancements
+- internationalization (i18n) support
+
+Please read our [Contributing Guide](./CONTRIBUTING.md) ([中文贡献指南](./CONTRIBUTING.zh-CN.md)) for development setup, code checks, commit conventions, and PR guidelines. For larger behavioral or API changes, opening an [Issue](https://github.com/ZetaMat-AI/matsci-search-periodic-kit/issues) first is recommended.
+
+## License
+
+This project is open-sourced under the [MIT License](./LICENSE).
+Portions of the component design and periodic table data/API conventions are derived from [materialsproject/mp-react-components](https://github.com/materialsproject/mp-react-components); please also respect the upstream repository's license and notices.
