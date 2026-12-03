@@ -3,10 +3,13 @@
 [English](./README.md) | [中文](./README.zh-CN.md)
 
 [![npm version](https://img.shields.io/npm/v/%40zetamat-ai%2Fmatsci-search-periodic-kit.svg)](https://www.npmjs.com/package/@zetamat-ai/matsci-search-periodic-kit)
+[![Live Demo](https://img.shields.io/badge/Storybook-Live%20Demo-ff4785.svg)](https://zetamat-ai.github.io/matsci-search-periodic-kit/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
 `@zetamat-ai/matsci-search-periodic-kit` is an open-source React search bar and interactive periodic table component library built for materials science search workflows.
+
+- **Interactive Storybook Demo**: https://zetamat-ai.github.io/matsci-search-periodic-kit/
 
 ## Overview
 

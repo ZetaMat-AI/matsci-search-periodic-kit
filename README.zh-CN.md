@@ -3,10 +3,13 @@
 [中文](./README.zh-CN.md) | [English](./README.md)
 
 [![npm version](https://img.shields.io/npm/v/%40zetamat-ai%2Fmatsci-search-periodic-kit.svg)](https://www.npmjs.com/package/@zetamat-ai/matsci-search-periodic-kit)
+[![Live Demo](https://img.shields.io/badge/Storybook-%E5%9C%A8%E7%BA%BF%E6%BC%94%E7%A4%BA-ff4785.svg)](https://zetamat-ai.github.io/matsci-search-periodic-kit/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.zh-CN.md)
 
 `@zetamat-ai/matsci-search-periodic-kit` 是一个面向材料科学检索场景的开源 React 搜索栏与交互式元素周期表组件包。
+
+- **在线 Storybook 演示**：https://zetamat-ai.github.io/matsci-search-periodic-kit/
 
 ## 概览
 
