@@ -1,6 +1,6 @@
 # matsci-search-periodic-kit
 
-`@gnosys/matsci-search-periodic-kit` 是从 `matsci-ui` 中抽离出来的搜索栏与元素周期表组件包。
+`@zetamat-ai/matsci-search-periodic-kit` 是从 `matsci-ui` 中抽离出来的搜索栏与元素周期表组件包。
 
 ## GitHub Overview
 
@@ -35,7 +35,7 @@ pnpm pack
 如果没有接入，需要先在本地自行打包后再使用。
 
 ```bash
-pnpm add @gnosys/matsci-search-periodic-kit
+pnpm add @zetamat-ai/matsci-search-periodic-kit
 ```
 
 Peer Dependencies：
@@ -68,8 +68,8 @@ import {
   MaterialsInputType,
   PeriodicTableMode,
   SearchBarWithPeriodicTable,
-} from '@gnosys/matsci-search-periodic-kit';
-import '@gnosys/matsci-search-periodic-kit/style.css';
+} from '@zetamat-ai/matsci-search-periodic-kit';
+import '@zetamat-ai/matsci-search-periodic-kit/style.css';
 
 export function Example() {
   const [value, setValue] = useState('');
@@ -100,21 +100,21 @@ export function Example() {
 仅搜索输入：
 
 ```tsx
-import { SearchBar } from '@gnosys/matsci-search-periodic-kit/searchbar';
-import '@gnosys/matsci-search-periodic-kit/styles/tokens.css';
-import '@gnosys/matsci-search-periodic-kit/styles/primitives.css';
-import '@gnosys/matsci-search-periodic-kit/styles/searchbar.css';
+import { SearchBar } from '@zetamat-ai/matsci-search-periodic-kit/searchbar';
+import '@zetamat-ai/matsci-search-periodic-kit/styles/tokens.css';
+import '@zetamat-ai/matsci-search-periodic-kit/styles/primitives.css';
+import '@zetamat-ai/matsci-search-periodic-kit/styles/searchbar.css';
 ```
 
 独立周期表：
 
 ```tsx
 import { useState } from 'react';
-import { PeriodicTable } from '@gnosys/matsci-search-periodic-kit/periodic-table';
-import { TableLayout } from '@gnosys/matsci-search-periodic-kit/periodic-table';
-import '@gnosys/matsci-search-periodic-kit/styles/tokens.css';
-import '@gnosys/matsci-search-periodic-kit/styles/primitives.css';
-import '@gnosys/matsci-search-periodic-kit/styles/periodic-table.css';
+import { PeriodicTable } from '@zetamat-ai/matsci-search-periodic-kit/periodic-table';
+import { TableLayout } from '@zetamat-ai/matsci-search-periodic-kit/periodic-table';
+import '@zetamat-ai/matsci-search-periodic-kit/styles/tokens.css';
+import '@zetamat-ai/matsci-search-periodic-kit/styles/primitives.css';
+import '@zetamat-ai/matsci-search-periodic-kit/styles/periodic-table.css';
 
 export function PeriodicTableExample() {
   const [enabledElements, setEnabledElements] = useState(['Li', 'Fe', 'O']);
@@ -165,16 +165,16 @@ Material ID 模式本身的输入校验；显式选择 Material ID 后，前缀�
 完整样式入口：
 
 ```ts
-import '@gnosys/matsci-search-periodic-kit/style.css';
+import '@zetamat-ai/matsci-search-periodic-kit/style.css';
 ```
 
 按需样式入口：
 
-- `@gnosys/matsci-search-periodic-kit/styles/tokens.css`
-- `@gnosys/matsci-search-periodic-kit/styles/primitives.css`
-- `@gnosys/matsci-search-periodic-kit/styles/searchbar.css`
-- `@gnosys/matsci-search-periodic-kit/styles/periodic-table.css`
-- `@gnosys/matsci-search-periodic-kit/styles/composite.css`
+- `@zetamat-ai/matsci-search-periodic-kit/styles/tokens.css`
+- `@zetamat-ai/matsci-search-periodic-kit/styles/primitives.css`
+- `@zetamat-ai/matsci-search-periodic-kit/styles/searchbar.css`
+- `@zetamat-ai/matsci-search-periodic-kit/styles/periodic-table.css`
+- `@zetamat-ai/matsci-search-periodic-kit/styles/composite.css`
 
 这个包的设计 token 不会写到全局 `:root`，而是作用在自己的根节点上。你可以在这些选择器上覆盖变量：
 
@@ -208,10 +208,10 @@ import '@gnosys/matsci-search-periodic-kit/style.css';
 如果你希望宿主侧尽量轻量：
 
 - 只用某一个能力时，优先使用子路径导入：
-  `@gnosys/matsci-search-periodic-kit/searchbar`、
-  `@gnosys/matsci-search-periodic-kit/periodic-table`、
-  `@gnosys/matsci-search-periodic-kit/composite`、
-  `@gnosys/matsci-search-periodic-kit/tooltip`
+  `@zetamat-ai/matsci-search-periodic-kit/searchbar`、
+  `@zetamat-ai/matsci-search-periodic-kit/periodic-table`、
+  `@zetamat-ai/matsci-search-periodic-kit/composite`、
+  `@zetamat-ai/matsci-search-periodic-kit/tooltip`
 - 样式也尽量按最小入口引入，不一定总是使用 `style.css`
 - 只有在明确需要较完整组件集时，再用根入口
 
@@ -241,9 +241,13 @@ import '@gnosys/matsci-search-periodic-kit/style.css';
 ```bash
 pnpm release:prepare patch
 pnpm release:prepare 0.2.0 --notes "Expose Tooltip entry point"
-pnpm release:publish
+pnpm release:publish:npm
+pnpm release:publish:mirror
 pnpm release minor --notes-file ./release-notes.md
 ```
+
+- **开源版发布到 npm（`@zetamat-ai/matsci-search-periodic-kit`）**：推荐通过 GitHub Actions（`.github/workflows/publish-npm.yml`）自动发布——推送与 `package.json` 版本一致的 tag（如 `v0.1.0`）或在 Actions 页面手动触发。
+- **发布到自定义/私有镜像源**：复制 `.env.publish.example` 为 `.env.publish.local`（已被 `.gitignore` 忽略），配置 `MIRROR_REGISTRY`、`MIRROR_SCOPE`、`MIRROR_NPMRC` 后执行 `pnpm release:publish:mirror`。
 
 `release:prepare` 会做这些事：
 
@@ -255,7 +259,7 @@ pnpm release minor --notes-file ./release-notes.md
 `release:publish` 会做这些事：
 
 - 运行 `typecheck`、`test`、`build`
-- 将当前版本发布到配置好的 `@gnosys` registry
+- 按目标源（`--target npm` 或 `--target mirror`）通过临时目录发布，避免修改或污染仓库内的 `package.json` 与本地 `.npmrc`
 - 使用包目录内的本地 npm cache，避免全局 cache 权限问题
 
 ## Contributing

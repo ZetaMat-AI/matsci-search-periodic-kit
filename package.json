@@ -1,8 +1,25 @@
 {
-  "name": "@gnosys/matsci-search-periodic-kit",
+  "name": "@zetamat-ai/matsci-search-periodic-kit",
   "version": "0.1.0",
-  "description": "Extracted search bar and periodic table component library from matsci-ui",
+  "description": "React search bar and interactive periodic table component kit for materials science applications.",
+  "license": "MIT",
   "author": "hyacinth",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZetaMat-AI/matsci-search-periodic-kit.git"
+  },
+  "homepage": "https://github.com/ZetaMat-AI/matsci-search-periodic-kit#readme",
+  "bugs": {
+    "url": "https://github.com/ZetaMat-AI/matsci-search-periodic-kit/issues"
+  },
+  "keywords": [
+    "materials-science",
+    "periodic-table",
+    "search-bar",
+    "chemistry",
+    "react",
+    "ui-components"
+  ],
   "type": "module",
   "packageManager": "pnpm@10.33.0",
   "engines": {
@@ -47,7 +64,8 @@
     "**/*.css"
   ],
   "publishConfig": {
-    "registry": "https://packages.aliyun.com/6549daf63aaed849b035d118/npm/gnosys-release/"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
     "build": "node scripts/clean-dist.mjs && rollup -c && node scripts/prepare-style-assets.mjs",
@@ -58,6 +76,8 @@
     "release": "node scripts/release.mjs release",
     "release:prepare": "node scripts/release.mjs prepare",
     "release:publish": "node scripts/release.mjs publish",
+    "release:publish:npm": "node scripts/release.mjs publish --target npm",
+    "release:publish:mirror": "node scripts/release.mjs publish --target mirror",
     "release:changelog": "node scripts/release.mjs changelog",
     "release:pack": "npm pack --dry-run --cache ./.npm-cache",
     "storybook": "storybook dev -p 6007 --disable-telemetry --no-open",
