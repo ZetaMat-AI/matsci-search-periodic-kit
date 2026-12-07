@@ -56,7 +56,7 @@ const config: StorybookConfig = {
     options: {},
   },
   typescript: {
-    reactDocgen: 'react-docgen-typescript',
+    reactDocgen: 'react-docgen',
   },
   async viteFinal(viteConfig) {
     const buildInfo = resolveStorybookBuildInfo();
