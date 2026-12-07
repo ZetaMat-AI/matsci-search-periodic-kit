@@ -481,11 +481,11 @@ describe('MaterialsInput', () => {
       />
     );
 
-    fireEvent.click(screen.getByText('Formula').closest('a')!);
+    fireEvent.click(screen.getByRole('tab', { name: 'Formula' }));
     expect(screen.getByTestId('materials-input-search-input')).toHaveValue('LiFe');
     expect(handleInputTypeChange).toHaveBeenCalledWith(MaterialsInputType.FORMULA);
 
-    fireEvent.click(screen.getByText('Only Elements').closest('a')!);
+    fireEvent.click(screen.getByRole('tab', { name: 'Only Elements' }));
     expect(screen.getByTestId('materials-input-search-input')).toHaveValue('Li-Fe');
     expect(handleInputTypeChange).toHaveBeenCalledWith(MaterialsInputType.CHEMICAL_SYSTEM);
   });

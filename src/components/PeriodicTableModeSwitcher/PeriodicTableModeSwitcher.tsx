@@ -1,5 +1,6 @@
 import clsx from 'clsx';
-import { Asterisk } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { AsteriskIcon } from '../icons/KitIcons';
 import { Tooltip } from '../Tooltip';
 import { PeriodicTableFormulaButtons } from '../PeriodicTableFormulaButtons';
 import { PeriodicTableSelectionMode, type MaterialsInputTypeId } from '../MaterialsInput/utils';
@@ -19,9 +20,13 @@ interface Props {
   hideWildcardButton?: boolean;
   chemicalSystemSelectHelpText?: string;
   elementsSelectHelpText?: string;
+  /** @deprecated Prefer `texts.modeLabels`. */
   modeLabels?: Partial<Record<PeriodicTableSelectionMode, string>>;
+  /** @deprecated Prefer `texts.wildcardTitle`. */
   wildcardTitle?: string;
+  /** @deprecated Prefer `texts.wildcardTooltip`. */
   wildcardTooltip?: string;
+  wildcardIcon?: ReactNode;
   texts?: Partial<PeriodicTableModeSwitcherTexts>;
   onSwitch: (mode: PeriodicTableSelectionMode) => void;
   onInputTypeSwitch?: (item: InputTypeSwitchItem) => void;
@@ -55,6 +60,7 @@ export const PeriodicTableModeSwitcher = ({
   modeLabels,
   wildcardTitle,
   wildcardTooltip,
+  wildcardIcon,
   texts,
   ...props
 }: Props) => {
@@ -82,12 +88,17 @@ export const PeriodicTableModeSwitcher = ({
       <div data-testid="ms-pt-mode-switcher" className="ms-pt-mode-switcher ms-first-span">
         <div className="ms-dropdown-container">
           <div className="ms-tabs-nav ms-is-small ms-is-toggle ms-is-toggle-rounded ms-is-centered">
-            <ul>
+            <ul role="tablist">
               {tabItems.map((item) => (
-                <li key={item.key} className={clsx({ 'ms-is-active': item.active })}>
-                  <a onClick={item.onClick}>
+                <li key={item.key} role="presentation" className={clsx({ 'ms-is-active': item.active })}>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={item.active}
+                    onClick={item.onClick}
+                  >
                     <span>{item.label}</span>
-                  </a>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -101,6 +112,7 @@ export const PeriodicTableModeSwitcher = ({
             hideWildcardButton={props.hideWildcardButton}
             wildcardTitle={resolvedWildcardTitle}
             wildcardTooltip={resolvedWildcardTooltip}
+            wildcardIcon={wildcardIcon}
           />
         ) : null}
 
@@ -116,9 +128,10 @@ export const PeriodicTableModeSwitcher = ({
                     className="ms-pt-wildcard-button ms-mat-element ms-has-tooltip-bottom"
                     onClick={() => props.onFormulaButtonClick('-*')}
                     title={resolvedWildcardTitle}
+                    aria-label={resolvedWildcardTitle}
                   >
                     <span className="ms-mat-symbol">
-                      <Asterisk size={14} strokeWidth={2} />
+                      {wildcardIcon ?? <AsteriskIcon size={14} strokeWidth={2} />}
                     </span>
                   </button>
                 }

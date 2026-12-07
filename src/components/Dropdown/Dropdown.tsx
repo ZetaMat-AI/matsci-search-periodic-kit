@@ -1,6 +1,6 @@
 import { Menu } from '@base-ui/react/menu';
 import clsx from 'clsx';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDownIcon, ChevronUpIcon } from '../icons/KitIcons';
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode, useState } from 'react';
 
 export interface DropdownProps {
@@ -10,6 +10,7 @@ export interface DropdownProps {
   triggerLabel?: string;
   triggerClassName?: string;
   triggerIcon?: string | ReactNode;
+  arrowIcon?: ReactNode;
   items?: ReactNode[];
   isArrowless?: boolean;
   isUp?: boolean;
@@ -32,6 +33,7 @@ export const Dropdown = ({
   triggerLabel,
   triggerClassName = 'ms-button',
   triggerIcon,
+  arrowIcon,
   items = [],
   isArrowless = false,
   isUp = false,
@@ -59,7 +61,8 @@ export const Dropdown = ({
             {triggerLabel ? <span>{triggerLabel}</span> : null}
             {!isArrowless ? (
               <span className="ms-icon">
-                {isUp ? <ChevronUp size={16} strokeWidth={2} /> : <ChevronDown size={16} strokeWidth={2} />}
+                {arrowIcon ??
+                  (isUp ? <ChevronUpIcon size={16} strokeWidth={2} /> : <ChevronDownIcon size={16} strokeWidth={2} />)}
               </span>
             ) : null}
           </Menu.Trigger>
@@ -67,11 +70,12 @@ export const Dropdown = ({
         <Menu.Portal>
           <Menu.Positioner
             align={isRight ? 'end' : 'start'}
+            className="ms-dropdown-positioner"
             collisionPadding={8}
             side={isUp ? 'top' : 'bottom'}
             sideOffset={4}
           >
-            <Menu.Popup className="ms-dropdown-menu" finalFocus={false}>
+            <Menu.Popup className="ms-dropdown-menu msp-root" finalFocus={false}>
               <div className="ms-dropdown-content" role="presentation">
                 {renderedItems.map((item, index) => {
                   if (typeof item === 'string' || typeof item === 'number') {

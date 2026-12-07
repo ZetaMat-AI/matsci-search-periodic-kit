@@ -68,7 +68,7 @@ export const AnchoredPopover = ({
           sideOffset={sideOffset}
         >
           <Popover.Popup
-            className={clsx(className)}
+            className={clsx('msp-root', className)}
             finalFocus={false}
             initialFocus={false}
             style={contentStyle}

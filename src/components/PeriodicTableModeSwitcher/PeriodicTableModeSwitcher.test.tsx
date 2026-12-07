@@ -16,7 +16,11 @@ describe('PeriodicTableModeSwitcher', () => {
     );
 
     expect(screen.getByRole('button', { name: '(' })).toBeInTheDocument();
-    fireEvent.click(screen.getByText('At Least Elements'));
+    expect(screen.getByRole('tab', { name: 'Formula' })).toHaveAttribute('aria-selected', 'true');
+    const elementsTab = screen.getByRole('tab', { name: 'At Least Elements' });
+    expect(elementsTab).toHaveAttribute('aria-selected', 'false');
+
+    fireEvent.click(elementsTab);
     expect(onSwitch).toHaveBeenCalledWith(PeriodicTableSelectionMode.ELEMENTS);
 
     fireEvent.click(screen.getByRole('button', { name: '(' }));

@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { type FocusEvent, type FormEvent, type KeyboardEvent, type MouseEvent, type MutableRefObject, type ReactNode, useRef } from 'react';
-import { CircleHelp, Keyboard, TriangleAlert } from 'lucide-react';
+import { CircleHelpIcon, KeyboardIcon, TriangleAlertIcon } from '../../icons/KitIcons';
 import { Tooltip } from '../../Tooltip';
 import { FormulaAutocomplete } from '../FormulaAutocomplete';
 import { InputHelp, type InputHelpItem } from '../InputHelp';
@@ -10,8 +10,15 @@ import { Dropdown } from '../../Dropdown';
 import { Input } from '../../Input';
 
 const DEFAULT_PERIODIC_TABLE_TOGGLE_ICON = (
-  <Keyboard aria-hidden="true" focusable="false" size={18} strokeWidth={2} />
+  <KeyboardIcon size={18} strokeWidth={2} />
 );
+
+export interface MaterialsInputIcons {
+  help?: ReactNode;
+  error?: ReactNode;
+  periodicTableToggle?: ReactNode;
+  wildcard?: ReactNode;
+}
 
 interface MaterialsInputBoxProps {
   label?: string;
@@ -26,6 +33,7 @@ interface MaterialsInputBoxProps {
   inputClassName?: string;
   placeholder?: string;
   periodicTableToggleIcon?: ReactNode;
+  icons?: MaterialsInputIcons;
   onInputChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
   onFocus: () => void;
   onBlur: (event: FocusEvent<HTMLInputElement>) => void;
@@ -75,6 +83,7 @@ export const MaterialsInputBox = ({
   inputClassName,
   placeholder,
   periodicTableToggleIcon,
+  icons,
   onInputChange,
   onFocus,
   onBlur,
@@ -177,7 +186,7 @@ export const MaterialsInputBox = ({
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={onHelpToggle}
                 >
-                  <CircleHelp size={16} strokeWidth={2} />
+                  {icons?.help ?? <CircleHelpIcon size={16} strokeWidth={2} />}
                 </button>
               }
             >
@@ -199,7 +208,7 @@ export const MaterialsInputBox = ({
                   })}
                   onMouseOver={onErrorMouseOver}
                 >
-                  <TriangleAlert size={16} strokeWidth={2} />
+                  {icons?.error ?? <TriangleAlertIcon size={16} strokeWidth={2} />}
                 </button>
               }
             >
@@ -254,7 +263,7 @@ export const MaterialsInputBox = ({
                 })}
                 onClick={onHelpToggle}
               >
-                <CircleHelp size={16} strokeWidth={2} />
+                {icons?.help ?? <CircleHelpIcon size={16} strokeWidth={2} />}
               </button>
             }
           >
@@ -276,7 +285,7 @@ export const MaterialsInputBox = ({
                 })}
                 onMouseOver={onErrorMouseOver}
               >
-                <TriangleAlert size={16} strokeWidth={2} />
+                {icons?.error ?? <TriangleAlertIcon size={16} strokeWidth={2} />}
               </button>
             }
           >
@@ -308,7 +317,7 @@ export const MaterialsInputBox = ({
                     'ms-is-active': showPeriodicTable,
                   })}
                 >
-                  {periodicTableToggleIcon ?? DEFAULT_PERIODIC_TABLE_TOGGLE_ICON}
+                  {periodicTableToggleIcon ?? icons?.periodicTableToggle ?? DEFAULT_PERIODIC_TABLE_TOGGLE_ICON}
                 </span>
               </button>
             }

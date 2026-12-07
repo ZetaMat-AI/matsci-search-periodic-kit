@@ -27,33 +27,36 @@ export const InputHelp = ({ anchorRef, items, show, onOpenChange, onChange }: Pr
       className={clsx('ms-box ms-input-help-menu')}
       matchAnchorWidth
     >
-      <div data-testid="materials-input-help-menu">
-      {items.map((item, index) => (
-        <div key={`help-item-${index}`}>
-          {item.examples ? (
-            <div>
-              {item.label ? <strong className="ms-mr-2">{item.label}:</strong> : null}
-              <div className="ms-tags">
-                {item.examples.map((example, exampleIndex) => (
-                  <button
-                    key={`help-example-${index}-${exampleIndex}`}
-                    type="button"
-                    className="ms-tag ms-is-medium"
-                    onMouseDown={(event) => {
-                      event.preventDefault();
-                      onChange?.(example);
-                    }}
-                  >
-                    {example}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ) : item.label ? (
-            <div className="ms-is-size-7">{item.label}</div>
-          ) : null}
-        </div>
-      ))}
+      <div className="ms-input-help-list" data-testid="materials-input-help-menu">
+        {items.map((item, index) => (
+          <div
+            key={`help-item-${index}`}
+            className={item.examples ? 'ms-input-help-row' : 'ms-input-help-heading'}
+          >
+            {item.examples ? (
+              <>
+                {item.label ? <strong className="ms-input-help-row-label">{item.label}</strong> : null}
+                <div className="ms-tags">
+                  {item.examples.map((example, exampleIndex) => (
+                    <button
+                      key={`help-example-${index}-${exampleIndex}`}
+                      type="button"
+                      className="ms-tag ms-is-medium"
+                      onMouseDown={(event) => {
+                        event.preventDefault();
+                        onChange?.(example);
+                      }}
+                    >
+                      {example}
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : item.label ? (
+              <div className="ms-is-size-7">{item.label}</div>
+            ) : null}
+          </div>
+        ))}
       </div>
     </AnchoredPopover>
   );

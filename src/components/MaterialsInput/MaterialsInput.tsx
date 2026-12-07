@@ -12,19 +12,21 @@ import {
   useRef,
   useState,
 } from 'react';
-import { mergeTexts } from '../../utils/text';
+import { formatTemplate, mergeTexts } from '../../utils/text';
 import {
   PeriodicTableModeSwitcher,
   type PeriodicTableModeSwitcherTexts,
 } from '../PeriodicTableModeSwitcher';
 import {
+  EMPTY_ELEMENTS,
   SelectableTable,
   TableLayout,
   type SelectableTableSelectionChange,
+  type SelectableTableSelectionLimitPayload,
   type SelectableTableTexts,
 } from '../SelectableTable';
 import { type InputHelpItem } from './InputHelp';
-import { MaterialsInputBox } from './MaterialsInputBox/MaterialsInputBox';
+import { MaterialsInputBox, type MaterialsInputIcons } from './MaterialsInputBox/MaterialsInputBox';
 import {
   arrayToDelimitedString,
   capitalize,
@@ -81,6 +83,24 @@ export interface MaterialsInputProps extends MaterialsInputSharedProps {
   periodicTableMode?: PeriodicTableMode;
   periodicTableLayout?: TableLayout;
   periodicTableDisabled?: boolean;
+  /** Enable container-query responsive sizing on the embedded periodic table. */
+  periodicTableResponsive?: boolean;
+  /** Override default unavailable elements (`[]` or `null` enables all 118 elements). */
+  defaultDisabledElements?: string[] | Record<string, boolean> | null;
+  /** Optional localized element name map forwarded to the embedded periodic table. */
+  elementNames?: Record<string, string>;
+  /** Show element names inside periodic table cells. */
+  showElementName?: boolean;
+  /** Show atomic numbers inside periodic table cells (defaults to `true`). */
+  showAtomicNumber?: boolean;
+  /** Show the hover/focus detail card inside the periodic table (defaults to `true`). */
+  showDetailCard?: boolean;
+  /** Optional built-in color theme (`'light'` or `'dark'`). */
+  theme?: 'light' | 'dark';
+  /** Custom icon overrides (zero external icon dependency by default). */
+  icons?: MaterialsInputIcons;
+  /** Fired when user attempts to exceed `maxElementSelectable` in the periodic table. */
+  onSelectionLimitReached?: (payload: SelectableTableSelectionLimitPayload) => void;
   hidePeriodicTable?: boolean;
   showTypeDropdown?: boolean;
   showSubmitButton?: boolean;
@@ -308,6 +328,8 @@ export interface MaterialsInputTexts {
   hideExamplesTooltipText: string;
   showPeriodicTableTooltipText: string;
   hidePeriodicTableTooltipText: string;
+  /** Template for the selected elements summary below the periodic table, e.g. `'{count} Elements selected'`. */
+  selectedElementsSummary?: string;
   selectableTable?: Partial<SelectableTableTexts>;
   periodicTableModeSwitcher?: Partial<PeriodicTableModeSwitcherTexts>;
 }
@@ -809,7 +831,12 @@ export const MaterialsInput = ({
   const disableSubmitButton = !!props.loading || !!error || !inputValue;
 
   return (
-    <div id={props.id} className={clsx('ms-materials-input', 'msp-root', props.className)} data-slot="search-shell">
+    <div
+      id={props.id}
+      className={clsx('ms-materials-input', 'msp-root', props.className)}
+      data-slot="search-shell"
+      data-theme={props.theme}
+    >
       {props.showSubmitButton ? (
         <form data-testid="materials-input-form" onSubmit={(event) => handleSubmit(event)}>
           <MaterialsInputBox
@@ -832,6 +859,7 @@ export const MaterialsInput = ({
             inputClassName={props.inputClassName}
             placeholder={props.placeholder}
             periodicTableToggleIcon={props.periodicTableToggleIcon}
+          icons={props.icons}
             onInputChange={handleInputChange}
             onFocus={handleInputFocus}
             onBlur={handleInputBlur}
@@ -889,6 +917,7 @@ export const MaterialsInput = ({
           inputClassName={props.inputClassName}
           placeholder={props.placeholder}
           periodicTableToggleIcon={props.periodicTableToggleIcon}
+          icons={props.icons}
           onInputChange={handleInputChange}
           onFocus={handleInputFocus}
           onBlur={handleInputBlur}
@@ -948,13 +977,21 @@ export const MaterialsInput = ({
             className="ms-box"
             disabled={!effectiveShowPeriodicTable}
             enabledElements={selectedElements}
+            defaultDisabledElements={props.defaultDisabledElements}
             maxElementSelectable={
               selectionMode === PeriodicTableSelectionMode.ELEMENTS ? 5 : props.maxElementSelectable
             }
             texts={resolvedTexts.selectableTable}
+            elementNames={props.elementNames}
+            showElementName={props.showElementName}
+            showAtomicNumber={props.showAtomicNumber}
+            showDetailCard={props.showDetailCard}
+            responsive={props.periodicTableResponsive}
+            theme={props.theme}
             forceTableLayout={props.periodicTableLayout}
-            hiddenElements={[]}
+            hiddenElements={EMPTY_ELEMENTS}
             onStateChange={handleTableStateChange}
+            onSelectionLimitReached={props.onSelectionLimitReached}
             plugin={
               allowedSelectionModes.length > 0 ? (
                 <PeriodicTableModeSwitcher
@@ -965,6 +1002,7 @@ export const MaterialsInput = ({
                   hideWildcardButton={props.hideWildcardButton}
                   chemicalSystemSelectHelpText={props.chemicalSystemSelectHelpText}
                   elementsSelectHelpText={props.elementsSelectHelpText}
+                  wildcardIcon={props.icons?.wildcard}
                   texts={resolvedTexts.periodicTableModeSwitcher}
                   onSwitch={(mode) => {
                     setSelectionMode(mode);
@@ -985,15 +1023,21 @@ export const MaterialsInput = ({
             }
           />
 
-          {selectionMode === PeriodicTableSelectionMode.CHEMICAL_SYSTEM && props.chemicalSystemSelectHelpText ? (
+          {allowedSelectionModes.length === 0 &&
+          selectionMode === PeriodicTableSelectionMode.CHEMICAL_SYSTEM &&
+          props.chemicalSystemSelectHelpText ? (
             <p className="ms-help ms-mt-3">{props.chemicalSystemSelectHelpText}</p>
           ) : null}
-          {selectionMode === PeriodicTableSelectionMode.ELEMENTS && props.elementsSelectHelpText ? (
+          {allowedSelectionModes.length === 0 &&
+          selectionMode === PeriodicTableSelectionMode.ELEMENTS &&
+          props.elementsSelectHelpText ? (
             <p className="ms-help ms-mt-3">{props.elementsSelectHelpText}</p>
           ) : null}
           {selectedElements.length > 0 ? (
             <p className="ms-help ms-mt-3">
-              {selectedElements.length} {capitalize(pluralize('element'))} selected
+              {resolvedTexts.selectedElementsSummary
+                ? formatTemplate(resolvedTexts.selectedElementsSummary, { count: selectedElements.length })
+                : `${selectedElements.length} ${capitalize(pluralize('element'))} selected`}
             </p>
           ) : null}
         </div>
@@ -1003,4 +1047,4 @@ export const MaterialsInput = ({
 };
 
 export { MaterialsInputType, PeriodicTableSelectionMode, validateChemicalSystem };
-export type { InputHelpItem, MaterialsInputTypeId, MaterialsInputTypeOption, MaterialsInputTypesMap };
+export type { InputHelpItem, MaterialsInputIcons, MaterialsInputTypeId, MaterialsInputTypeOption, MaterialsInputTypesMap };
