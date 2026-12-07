@@ -191,21 +191,81 @@
 
 .ms-input-help-menu {
   display: block;
-  background: #fff;
-  padding: 1rem;
-  border: 1px solid #eee;
-  border-radius: 0 0 5px 5px;
-  max-height: min(200px, var(--available-height, 200px));
+  background: var(--msp-color-surface, #ffffff);
+  color: var(--msp-color-text, #0a0a0a);
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--msp-border-color, #dbdbdb);
+  border-radius: var(--msp-border-radius-lg, 6px);
+  max-height: min(320px, var(--available-height, 320px));
   overflow: auto;
-  box-shadow: var(--ms-shadow-floating, var(--ms-shadow-surface));
+  box-shadow: var(--msp-shadow-floating, var(--msp-shadow-surface));
+  font-family: var(--msp-font-family, Inter, 'Helvetica Neue', Arial, sans-serif);
 }
 
-.ms-input-help-menu > div:not(:last-child) {
-  margin-bottom: 0.5rem;
+.ms-input-help-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ms-input-help-heading {
+  color: var(--msp-color-text-muted, #6b7280);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--msp-border-color, #e5e7eb);
+}
+
+.ms-input-help-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.625rem;
+  padding: 0.125rem 0;
+}
+
+.ms-input-help-row-label {
+  color: var(--msp-color-text-muted, #4a4a4a);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  min-width: 7.5rem;
+  flex-shrink: 0;
 }
 
 .ms-input-help-menu .ms-tags {
   display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.ms-input-help-menu .ms-tags .ms-tag {
+  margin: 0;
+  min-height: 1.75rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--msp-border-color, #dbdbdb);
+  border-radius: var(--msp-border-radius, 4px);
+  background: var(--msp-hover-bg, #f5f5f5);
+  color: var(--msp-color-text, #0a0a0a);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.ms-input-help-menu .ms-tags .ms-tag:hover,
+.ms-input-help-menu .ms-tags .ms-tag:focus-visible {
+  outline: none;
+  text-decoration: none;
+  border-color: var(--msp-color-primary, #3273dc);
+  background: color-mix(in srgb, var(--msp-color-primary, #3273dc) 10%, var(--msp-color-surface, #ffffff));
+  color: var(--msp-color-primary, #3273dc);
 }
 
 .ms-autocomplete-label {

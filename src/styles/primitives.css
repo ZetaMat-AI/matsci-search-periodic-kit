@@ -46,10 +46,11 @@
 
 :where(.msp-theme, .msp-root, .ms-theme) .ms-box {
   display: block;
-  padding: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--msp-border-color, #e5e7eb);
   border-radius: var(--ms-border-radius-lg, 6px);
   background: var(--ms-color-surface, #fff);
-  box-shadow: var(--ms-shadow-surface);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   color: var(--ms-color-text, #0a0a0a);
 }
 
@@ -174,22 +175,15 @@
 
 :where(.msp-theme, .msp-root, .ms-theme) .ms-icon {
   display: inline-flex;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.25rem;
+  height: 1.25rem;
   align-items: center;
   justify-content: center;
 }
 
-:where(.msp-theme, .msp-root, .ms-theme) svg.lucide {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  flex-shrink: 0;
-  vertical-align: -0.125em;
-}
-
-:where(.msp-theme, .msp-root, .ms-theme) .ms-icon > svg.lucide {
+:where(.msp-theme, .msp-root, .ms-theme) .ms-icon > svg {
   display: block;
+  flex-shrink: 0;
 }
 
 :where(.msp-theme, .msp-root, .ms-theme) .ms-field {

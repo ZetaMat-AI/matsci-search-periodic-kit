@@ -36,3 +36,28 @@
   --ms-hover-bg: var(--msp-hover-bg);
   --ms-z-floating: var(--msp-z-floating);
 }
+
+:where(
+  [data-theme='dark'].msp-theme,
+  [data-theme='dark'].msp-root,
+  [data-theme='dark'].msp-tooltip,
+  [data-theme='dark'].ms-theme,
+  [data-theme='dark'] :where(.msp-theme, .msp-root, .msp-tooltip, .ms-theme),
+  .msp-theme-dark,
+  .ms-theme-dark
+) {
+  --msp-color-bg: #111827;
+  --msp-color-surface: #1f2937;
+  --msp-color-text: #f3f4f6;
+  --msp-color-text-muted: #9ca3af;
+  --msp-color-primary: #60a5fa;
+  --msp-color-info: #38bdf8;
+  --msp-color-success: #34d399;
+  --msp-color-danger: #fb7185;
+  --msp-color-warning: #fbbf24;
+  --msp-border-color: #374151;
+  --msp-border-color-hover: #4b5563;
+  --msp-shadow-surface: 0 0.5em 1em -0.125em rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --msp-shadow-floating: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --msp-hover-bg: #374151;
+}
