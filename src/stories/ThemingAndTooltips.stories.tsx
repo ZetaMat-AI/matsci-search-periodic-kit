@@ -112,8 +112,8 @@ function ThemingAndTooltipsView() {
             </h2>
             <p className="msp-story-section-subtitle">
               {t({
-                en: 'Exported via `@zetamat-ai/matsci-search-periodic-kit/tooltip` and powered by `@base-ui/react`. Hover the triggers below.',
-                'zh-CN': '通过 `@zetamat-ai/matsci-search-periodic-kit/tooltip` 按需导出，底层基于 `@base-ui/react`。将鼠标悬停在下方按钮查看效果。',
+                en: 'Exported via the tooltip subpath and powered by Base UI. Hover the triggers below.',
+                'zh-CN': '通过 tooltip 子路径按需导出，底层基于 Base UI。将鼠标悬停在下方按钮查看效果。',
               })}
             </p>
           </div>

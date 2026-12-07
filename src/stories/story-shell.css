@@ -6,119 +6,68 @@
   --msp-border-radius-lg: 8px;
   --ms-pt-cell-radius: 4px;
   min-height: 100vh;
-  padding: 20px 28px 40px;
+  padding: 28px 36px 48px;
   background: #ffffff;
-  color: #111827;
-  font-family: Inter, 'Helvetica Neue', Arial, sans-serif;
+  color: #0f172a;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
 }
 
 .msp-story-shell {
-  max-width: 1200px;
+  max-width: 1160px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
 .msp-story-hero {
-  padding: 0 0 16px;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-.msp-story-hero-row {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e2e8f0;
 }
 
-.msp-story-hero-copy {
-  min-width: 0;
-  flex: 1 1 420px;
-}
-
-.msp-story-badge {
-  display: inline-block;
-  margin-bottom: 4px;
-  color: #2563eb;
-  font-size: 12px;
+.msp-story-eyebrow {
+  color: #64748b;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
 }
 
 .msp-story-title {
   margin: 0;
-  color: #111827;
-  font-size: 22px;
+  color: #0f172a;
+  font-size: 24px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   line-height: 1.25;
 }
 
-.msp-story-subtitle {
-  margin: 6px 0 0;
-  max-width: 760px;
-  color: #4b5563;
-  font-size: 13.5px;
-  line-height: 1.55;
+.msp-story-description {
+  margin: 2px 0 0;
+  max-width: 72ch;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.65;
 }
 
-.msp-story-hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-  flex-wrap: wrap;
-}
-
-.msp-story-repo-link {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 10px;
-  border-radius: var(--msp-story-radius);
-  border: 1px solid #e5e7eb;
-  background: #ffffff;
-  color: #1f2937;
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.14s ease, border-color 0.14s ease;
-}
-
-.msp-story-repo-link:hover {
-  border-color: #cbd5e1;
-  background: #f8fafc;
-}
-
-.msp-story-version-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 10px;
-  border-radius: var(--msp-story-radius);
-  border: 1px solid #dbeafe;
-  background: #eff6ff;
-  color: #1d4ed8;
+.msp-inline-code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11.5px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: filter 0.14s ease;
+  font-size: 0.86em;
+  padding: 1px 6px;
+  border-radius: var(--msp-story-radius-sm);
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
 }
 
-.msp-story-version-pill.is-ahead {
-  border-color: #fde68a;
-  background: #fffbeb;
-  color: #92400e;
-}
-
-.msp-story-version-pill:hover {
-  filter: brightness(0.96);
-}
-
-.msp-story-surface {
-  padding: 4px 0 0;
+.msp-story-content {
+  min-width: 0;
 }
 
 .msp-story-section {
@@ -128,28 +77,41 @@
 }
 
 .msp-story-section + .msp-story-section {
-  padding-top: 20px;
-  border-top: 1px solid #e5e7eb;
+  padding-top: 22px;
+  border-top: 1px solid #e2e8f0;
 }
 
 .msp-story-section-title {
   margin: 0;
-  color: #111827;
+  color: #0f172a;
   font-size: 15px;
   font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
 }
 
 .msp-story-section-subtitle {
-  margin: 2px 0 0;
-  color: #6b7280;
-  font-size: 12.5px;
-  line-height: 1.5;
+  margin: 4px 0 0;
+  max-width: 72ch;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.msp-story-section-subtitle code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: var(--msp-story-radius-sm);
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
 }
 
 .msp-story-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 28px;
+  gap: 24px 32px;
 }
 
 .msp-story-stack {
@@ -163,9 +125,9 @@
   flex-direction: column;
   gap: 12px;
   padding: 14px 16px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #e2e8f0;
   border-radius: var(--msp-story-radius-lg);
-  background: #f9fafb;
+  background: #f8fafc;
 }
 
 .msp-control-row {
@@ -177,7 +139,7 @@
 
 .msp-control-row + .msp-control-row {
   padding-top: 12px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid #e2e8f0;
 }
 
 .msp-control-group {
@@ -188,7 +150,7 @@
 }
 
 .msp-control-label {
-  color: #6b7280;
+  color: #64748b;
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -206,7 +168,7 @@
   display: inline-flex;
   padding: 2px;
   border-radius: var(--msp-story-radius);
-  border: 1px solid #e5e7eb;
+  border: 1px solid #e2e8f0;
   background: #ffffff;
 }
 
@@ -214,7 +176,7 @@
   border: 0;
   border-radius: var(--msp-story-radius-sm);
   background: transparent;
-  color: #4b5563;
+  color: #475569;
   cursor: pointer;
   font: inherit;
   font-size: 12px;
@@ -224,7 +186,7 @@
 }
 
 .msp-segmented button:hover {
-  color: #111827;
+  color: #0f172a;
 }
 
 .msp-segmented button.is-active {
@@ -238,9 +200,9 @@
   gap: 5px;
   padding: 5px 10px;
   border-radius: var(--msp-story-radius);
-  border: 1px solid #e5e7eb;
+  border: 1px solid #e2e8f0;
   background: #ffffff;
-  color: #374151;
+  color: #334155;
   cursor: pointer;
   font: inherit;
   font-size: 12px;
@@ -261,9 +223,9 @@
 
 .msp-select-inline {
   border-radius: var(--msp-story-radius);
-  border: 1px solid #d1d5db;
+  border: 1px solid #cbd5e1;
   background: #ffffff;
-  color: #111827;
+  color: #0f172a;
   padding: 4px 8px;
   font: inherit;
   font-size: 12px;
@@ -276,7 +238,7 @@
   gap: 6px;
   font-size: 12px;
   font-weight: 500;
-  color: #374151;
+  color: #334155;
   cursor: pointer;
 }
 
@@ -298,10 +260,16 @@
   gap: 6px;
   padding: 4px 10px;
   border-radius: var(--msp-story-radius);
-  background: #f3f4f6;
-  color: #1f2937;
+  background: #f1f5f9;
+  color: #1e293b;
   font-size: 12px;
   font-weight: 500;
+}
+
+.msp-status-pill code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: #0f172a;
 }
 
 .msp-theme-emerald {
@@ -346,10 +314,10 @@
 
 @media (max-width: 768px) {
   .msp-story-page {
-    padding: 16px;
+    padding: 18px 16px 32px;
   }
 
   .msp-story-title {
-    font-size: 19px;
+    font-size: 20px;
   }
 }

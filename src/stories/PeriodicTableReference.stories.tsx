@@ -79,13 +79,17 @@ function StyledReferenceView(args: PeriodicTableReferenceStoryProps) {
             setEnabledElements(Array.isArray(nextState) ? nextState : nextState.enabledElements);
           }}
         />
-        <div className="ms-pt-reference-selection">
-          {resolvedLocale === 'zh-CN' ? '已选元素' : 'Selected'}:{' '}
-          {enabledElements.length > 0
-            ? enabledElements.join(', ')
-            : resolvedLocale === 'zh-CN'
-              ? '无'
-              : 'None'}
+        <div style={{ marginTop: 14 }}>
+          <span className="msp-status-pill">
+            {resolvedLocale === 'zh-CN' ? '已选元素' : 'Selected'}:{' '}
+            <code>
+              {enabledElements.length > 0
+                ? enabledElements.join(', ')
+                : resolvedLocale === 'zh-CN'
+                  ? '无'
+                  : 'None'}
+            </code>
+          </span>
         </div>
       </div>
     </StoryShell>
