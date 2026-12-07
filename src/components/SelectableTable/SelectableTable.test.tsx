@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { PeriodicContext, usePeriodicSelectionContext } from './PeriodicSelectionContext';
 import { SelectableTable } from './SelectableTable';
 import { TableSelectionStyle } from './types';
@@ -532,7 +532,9 @@ describe('SelectableTable compatibility', () => {
     expect(hButton).toHaveAttribute('tabindex', '0');
     expect(heButton).toHaveAttribute('tabindex', '-1');
 
-    hButton.focus();
+    act(() => {
+      hButton.focus();
+    });
     fireEvent.keyDown(hButton, { key: 'ArrowRight' });
     expect(document.activeElement).toBe(heButton);
     expect(heButton).toHaveAttribute('tabindex', '0');

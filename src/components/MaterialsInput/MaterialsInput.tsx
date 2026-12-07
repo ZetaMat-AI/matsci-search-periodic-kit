@@ -393,6 +393,19 @@ export const MaterialsInput = ({
   const [showPeriodicTable, setShowPeriodicTable] = useState(
     periodicTableMode === PeriodicTableMode.TOGGLE && !props.hidePeriodicTable
   );
+  const previousPeriodicTableModeRef = useRef(periodicTableMode);
+
+  useEffect(() => {
+    if (previousPeriodicTableModeRef.current === periodicTableMode) {
+      return;
+    }
+    previousPeriodicTableModeRef.current = periodicTableMode;
+    if (periodicTableMode === PeriodicTableMode.TOGGLE && !props.hidePeriodicTable) {
+      setShowPeriodicTable(true);
+    } else if (periodicTableMode === PeriodicTableMode.NONE) {
+      setShowPeriodicTable(false);
+    }
+  }, [periodicTableMode, props.hidePeriodicTable]);
   const [selectionMode, setSelectionMode] = useState<PeriodicTableSelectionMode>(
     inputTypes[inputType]?.selectionMode ?? PeriodicTableSelectionMode.ELEMENTS
   );

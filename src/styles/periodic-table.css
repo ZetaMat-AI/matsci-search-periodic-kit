@@ -207,7 +207,8 @@
 :where(.ms-periodic-table-axis--top) {
   grid-column: 2;
   grid-row: 1;
-  grid-template-columns: repeat(18, minmax(0, 1fr));
+  grid-template-columns: repeat(18, minmax(0, var(--ms-periodic-table-axis-row-size)));
+  justify-content: center;
   column-gap: var(--ms-periodic-table-axis-column-gap);
 }
 
@@ -517,20 +518,22 @@
 }
 
 :where(.ms-table-container.ms-spaced) {
-  grid-template-columns: repeat(18, minmax(0, 1fr));
+  grid-template-columns: repeat(18, minmax(0, var(--ms-pt-element-size-spaced)));
   grid-template-rows:
     repeat(7, var(--ms-pt-element-size-spaced))
     var(--ms-pt-spacer-spaced)
     repeat(2, var(--ms-pt-element-size-spaced));
+  justify-content: center;
   gap: var(--ms-pt-gap-spaced);
 }
 
 :where(.ms-table-container.ms-compact) {
-  grid-template-columns: repeat(18, minmax(0, 1fr));
+  grid-template-columns: repeat(18, minmax(0, var(--ms-pt-element-size-compact)));
   grid-template-rows:
     repeat(7, var(--ms-pt-element-size-compact))
     var(--ms-pt-spacer-compact)
     repeat(2, var(--ms-pt-element-size-compact));
+  justify-content: center;
   gap: var(--ms-pt-gap-compact);
 }
 
