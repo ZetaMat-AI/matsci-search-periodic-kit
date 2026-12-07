@@ -16,10 +16,48 @@ export interface SelectableTableStoreState {
   lastAction?: SelectableTableLastAction;
 }
 
-export const toRecord = (values?: string[]) =>
-  Object.fromEntries((values ?? []).map((value) => [value, true])) as Record<string, boolean>;
+export const EMPTY_ELEMENTS: string[] = [];
+export const EMPTY_RECORD: Record<string, boolean> = {};
+
+export const toRecord = (values?: string[]) => {
+  if (!values || values.length === 0) {
+    return EMPTY_RECORD;
+  }
+
+  return Object.fromEntries(values.map((value) => [value, true])) as Record<string, boolean>;
+};
 
 export const toArray = (values: Record<string, boolean>) => Object.keys(values).filter((key) => values[key]);
+
+export const areRecordsEqual = (left: Record<string, boolean>, right: Record<string, boolean>) => {
+  if (left === right) {
+    return true;
+  }
+
+  const leftKeys = Object.keys(left).filter((key) => left[key]);
+  const rightKeys = Object.keys(right).filter((key) => right[key]);
+  if (leftKeys.length !== rightKeys.length) {
+    return false;
+  }
+
+  return leftKeys.every((key) => !!right[key]);
+};
+
+export const resolveDefaultDisabledElements = (
+  input?: string[] | Record<string, boolean> | null
+): Record<string, boolean> => {
+  if (input === undefined) {
+    return DEFAULT_DISABLED_ELEMENTS;
+  }
+  if (input === null) {
+    return EMPTY_RECORD;
+  }
+  if (Array.isArray(input)) {
+    return toRecord(input);
+  }
+  const activeKeys = Object.keys(input).filter((key) => input[key]);
+  return toRecord(activeKeys);
+};
 
 export const DEFAULT_DISABLED_ELEMENTS: Record<string, boolean> = {
   Po: true,

@@ -15,6 +15,7 @@ export interface SelectableTableElementViewModel extends PositionedElement {
   hidden: boolean;
   interactionDisabled: boolean;
   defaultDisabled: boolean;
+  limitDisabled: boolean;
 }
 
 export const createElementMap = (elements: MatElement[] = TABLE_V2) =>
@@ -54,6 +55,7 @@ export const getSelectableTableElementViewModels = ({
   enabledRecord,
   effectiveDisabledRecord,
   explicitDisabledRecord,
+  defaultDisabledRecord = DEFAULT_DISABLED_ELEMENTS,
   hiddenRecord,
   disabled = false,
 }: {
@@ -61,22 +63,25 @@ export const getSelectableTableElementViewModels = ({
   enabledRecord: Record<string, boolean>;
   effectiveDisabledRecord: Record<string, boolean>;
   explicitDisabledRecord: Record<string, boolean>;
+  defaultDisabledRecord?: Record<string, boolean>;
   hiddenRecord: Record<string, boolean>;
   disabled?: boolean;
 }): SelectableTableElementViewModel[] =>
-  positionedElements
-    .map((positionedElement) => {
-      const defaultDisabled = !!DEFAULT_DISABLED_ELEMENTS[positionedElement.symbol];
-      const explicitlyDisabled = !!explicitDisabledRecord[positionedElement.symbol];
-      return {
-        ...positionedElement,
-        enabled: !!enabledRecord[positionedElement.symbol],
-        hidden: !!hiddenRecord[positionedElement.symbol],
-        defaultDisabled,
-        disabled: disabled || !!effectiveDisabledRecord[positionedElement.symbol] || defaultDisabled,
-        interactionDisabled: disabled || explicitlyDisabled || defaultDisabled,
-      };
-    });
+  positionedElements.map((positionedElement) => {
+    const defaultDisabled = !!defaultDisabledRecord[positionedElement.symbol];
+    const explicitlyDisabled = !!explicitDisabledRecord[positionedElement.symbol];
+    const effectiveDisabled = !!effectiveDisabledRecord[positionedElement.symbol];
+    const limitDisabled = !disabled && !explicitlyDisabled && !defaultDisabled && effectiveDisabled;
+    return {
+      ...positionedElement,
+      enabled: !!enabledRecord[positionedElement.symbol],
+      hidden: !!hiddenRecord[positionedElement.symbol],
+      defaultDisabled,
+      limitDisabled,
+      disabled: disabled || effectiveDisabled || defaultDisabled,
+      interactionDisabled: disabled || explicitlyDisabled || defaultDisabled,
+    };
+  });
 
 export const getDetailedElementDetail = (
   symbol: string | null,

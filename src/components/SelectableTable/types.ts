@@ -17,6 +17,12 @@ export interface SelectableTableLastAction {
   element: string;
 }
 
+export interface SelectableTableSelectionLimitPayload {
+  element: string;
+  maxElementSelectable: number;
+  enabledElements: string[];
+}
+
 export interface SelectableTableStateChange {
   enabledElements: string[];
   disabledElements: string[];

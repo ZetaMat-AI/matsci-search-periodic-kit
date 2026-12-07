@@ -9,16 +9,19 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  areRecordsEqual,
   createSelectableTableStoreState,
-  DEFAULT_DISABLED_ELEMENTS,
+  EMPTY_ELEMENTS,
+  EMPTY_RECORD,
   getClampedDisabledElements,
+  resolveDefaultDisabledElements,
   toArray,
   toRecord,
 } from './selection-state';
 import {
   TableSelectionStyle,
   type SelectableTableLastAction,
-  type SelectableTableStateChange,
+  type SelectableTableSelectionLimitPayload,
 } from './types';
 
 type SelectionInput = string[] | Record<string, boolean>;
@@ -27,21 +30,31 @@ interface PeriodicSelectionProviderProps {
   enabledElements?: SelectionInput;
   disabledElements?: SelectionInput;
   hiddenElements?: SelectionInput;
+  /**
+   * Elements unavailable by default. Pass `[]` or `null` to allow all 118 elements.
+   */
+  defaultDisabledElements?: SelectionInput | null;
   detailedElement?: string | null;
   forwardOuterChange: boolean;
   maxElementSelectable: number;
   selectionStyle: TableSelectionStyle;
+  onSelectionLimitReached?: (payload: SelectableTableSelectionLimitPayload) => void;
   children: ReactNode;
 }
 
-interface PeriodicContextProps {
+export interface PeriodicContextProps {
   enabledElements?: SelectionInput;
   disabledElements?: SelectionInput;
   hiddenElements?: SelectionInput;
+  /**
+   * Elements unavailable by default. Pass `[]` or `null` to allow all 118 elements.
+   */
+  defaultDisabledElements?: SelectionInput | null;
   detailedElement?: string | null;
   forwardOuterChange?: boolean;
   maxElementSelectable?: number;
   selectionStyle?: TableSelectionStyle;
+  onSelectionLimitReached?: (payload: SelectableTableSelectionLimitPayload) => void;
   children: ReactNode;
 }
 
@@ -64,6 +77,7 @@ export interface PeriodicSelectionActions {
 interface PeriodicSelectionContextValue {
   enabledRecord: Record<string, boolean>;
   disabledRecord: Record<string, boolean>;
+  defaultDisabledRecord: Record<string, boolean>;
   hiddenRecord: Record<string, boolean>;
   effectiveDisabledRecord: Record<string, boolean>;
   forwardOuterChange: boolean;
@@ -84,7 +98,7 @@ export const PeriodicSelectionDetailContext = createContext<PeriodicSelectionDet
 
 const normalizeSelectionInput = (values?: SelectionInput) => {
   if (!values) {
-    return [];
+    return EMPTY_ELEMENTS;
   }
 
   if (Array.isArray(values)) {
@@ -95,13 +109,15 @@ const normalizeSelectionInput = (values?: SelectionInput) => {
 };
 
 export function PeriodicSelectionProvider({
-  enabledElements = [],
-  disabledElements = [],
-  hiddenElements = [],
+  enabledElements = EMPTY_ELEMENTS,
+  disabledElements = EMPTY_ELEMENTS,
+  hiddenElements = EMPTY_ELEMENTS,
+  defaultDisabledElements,
   detailedElement,
   forwardOuterChange,
   maxElementSelectable,
   selectionStyle,
+  onSelectionLimitReached,
   children,
 }: PeriodicSelectionProviderProps) {
   const initialState = useMemo(
@@ -124,19 +140,54 @@ export function PeriodicSelectionProvider({
   const [maxSelectionLimit, setMaxSelectionLimit] = useState(maxElementSelectable);
   const [changeOrigin, setChangeOrigin] = useState<'props' | 'action' | null>(null);
 
+  const defaultDisabledRecord = useMemo(
+    () => resolveDefaultDisabledElements(defaultDisabledElements),
+    [defaultDisabledElements]
+  );
+
+  // Refs keep action callbacks referentially stable so memoized cells don't re-render unnecessarily.
+  const enabledRecordRef = useRef(enabledRecord);
+  enabledRecordRef.current = enabledRecord;
+  const disabledRecordRef = useRef(disabledRecord);
+  disabledRecordRef.current = disabledRecord;
+  const defaultDisabledRecordRef = useRef(defaultDisabledRecord);
+  defaultDisabledRecordRef.current = defaultDisabledRecord;
+  const maxSelectionLimitRef = useRef(maxSelectionLimit);
+  maxSelectionLimitRef.current = maxSelectionLimit;
+  const selectionStyleRef = useRef(selectionStyle);
+  selectionStyleRef.current = selectionStyle;
+  const onSelectionLimitReachedRef = useRef(onSelectionLimitReached);
+  onSelectionLimitReachedRef.current = onSelectionLimitReached;
+
   useEffect(() => {
+    const nextRecord = toRecord(normalizeSelectionInput(enabledElements));
+    if (areRecordsEqual(enabledRecordRef.current, nextRecord)) {
+      return;
+    }
+    enabledRecordRef.current = nextRecord;
     setChangeOrigin('props');
-    setEnabledRecord(toRecord(normalizeSelectionInput(enabledElements)));
+    setEnabledRecord(nextRecord);
   }, [enabledElements]);
 
   useEffect(() => {
+    const nextRecord = toRecord(normalizeSelectionInput(disabledElements));
+    if (areRecordsEqual(disabledRecordRef.current, nextRecord)) {
+      return;
+    }
+    disabledRecordRef.current = nextRecord;
     setChangeOrigin('props');
-    setDisabledRecord(toRecord(normalizeSelectionInput(disabledElements)));
+    setDisabledRecord(nextRecord);
   }, [disabledElements]);
 
   useEffect(() => {
-    setChangeOrigin('props');
-    setHiddenRecord(toRecord(normalizeSelectionInput(hiddenElements)));
+    const nextRecord = toRecord(normalizeSelectionInput(hiddenElements));
+    setHiddenRecord((current) => {
+      if (areRecordsEqual(current, nextRecord)) {
+        return current;
+      }
+      setChangeOrigin('props');
+      return nextRecord;
+    });
   }, [hiddenElements]);
 
   useEffect(() => {
@@ -172,68 +223,75 @@ export function PeriodicSelectionProvider({
     setDetailedElementSymbol(element);
   }, []);
 
-  const toggleElement = useCallback(
-    (element: string) => {
-      if (DEFAULT_DISABLED_ELEMENTS[element]) {
-        return;
-      }
+  const toggleElement = useCallback((element: string) => {
+    if (defaultDisabledRecordRef.current[element]) {
+      return;
+    }
 
-      if (selectionStyle === TableSelectionStyle.ENABLE_DISABLE) {
-        setChangeOrigin('action');
-        setDisabledRecord((current) => {
-          const nextDisabledRecord = { ...current };
-          if (nextDisabledRecord[element]) {
-            delete nextDisabledRecord[element];
-          } else {
-            nextDisabledRecord[element] = true;
-          }
-          return nextDisabledRecord;
-        });
-        return;
-      }
+    const activeSelectionStyle = selectionStyleRef.current;
 
+    if (activeSelectionStyle === TableSelectionStyle.ENABLE_DISABLE) {
+      const nextDisabledRecord = { ...disabledRecordRef.current };
+      if (nextDisabledRecord[element]) {
+        delete nextDisabledRecord[element];
+      } else {
+        nextDisabledRecord[element] = true;
+      }
+      disabledRecordRef.current = nextDisabledRecord;
       setChangeOrigin('action');
-      setForwardOuterChangeState(true);
-      setEnabledRecord((current) => {
-        const enabled = !!current[element];
-        const explicitlyDisabled = !!disabledRecord[element];
-        const atSelectionLimit = Object.keys(current).length >= maxSelectionLimit;
+      setDisabledRecord(nextDisabledRecord);
+      return;
+    }
 
-        if (explicitlyDisabled) {
-          return current;
-        }
+    const currentEnabled = enabledRecordRef.current;
+    const enabled = !!currentEnabled[element];
+    const explicitlyDisabled = !!disabledRecordRef.current[element];
+    const limit = maxSelectionLimitRef.current;
+    const enabledList = toArray(currentEnabled);
+    const atSelectionLimit = enabledList.length >= limit;
 
-        const nextEnabledRecord = { ...current };
-        const nextLastAction: SelectableTableLastAction = enabled
-          ? { type: 'deselect', element }
-          : { type: 'select', element };
+    if (explicitlyDisabled) {
+      return;
+    }
 
-        if (enabled) {
-          delete nextEnabledRecord[element];
-        } else if (selectionStyle === TableSelectionStyle.SELECT && maxSelectionLimit > 1 && atSelectionLimit) {
-          return current;
-        } else if (selectionStyle === TableSelectionStyle.SELECT && maxSelectionLimit === 1 && atSelectionLimit) {
-          Object.keys(nextEnabledRecord).forEach((selectedElement) => {
-            delete nextEnabledRecord[selectedElement];
-          });
-          nextEnabledRecord[element] = true;
-        } else if (selectionStyle === TableSelectionStyle.MULTI_INPUTS_SELECT) {
-          // Legacy store exposed slot bookkeeping hooks, but no real consumer wired them.
-          // Keep the effective user-facing behavior: one active element at a time.
-          Object.keys(nextEnabledRecord).forEach((selectedElement) => {
-            delete nextEnabledRecord[selectedElement];
-          });
-          nextEnabledRecord[element] = true;
-        } else {
-          nextEnabledRecord[element] = true;
-        }
-
-        setLastAction(nextLastAction);
-        return nextEnabledRecord;
+    if (!enabled && activeSelectionStyle === TableSelectionStyle.SELECT && limit > 1 && atSelectionLimit) {
+      onSelectionLimitReachedRef.current?.({
+        element,
+        maxElementSelectable: limit,
+        enabledElements: enabledList,
       });
-    },
-    [disabledRecord, maxSelectionLimit, selectionStyle]
-  );
+      return;
+    }
+
+    const nextEnabledRecord = { ...currentEnabled };
+    const nextLastAction: SelectableTableLastAction = enabled
+      ? { type: 'deselect', element }
+      : { type: 'select', element };
+
+    if (enabled) {
+      delete nextEnabledRecord[element];
+    } else if (activeSelectionStyle === TableSelectionStyle.SELECT && limit === 1 && atSelectionLimit) {
+      Object.keys(nextEnabledRecord).forEach((selectedElement) => {
+        delete nextEnabledRecord[selectedElement];
+      });
+      nextEnabledRecord[element] = true;
+    } else if (activeSelectionStyle === TableSelectionStyle.MULTI_INPUTS_SELECT) {
+      // Legacy store exposed slot bookkeeping hooks, but no real consumer wired them.
+      // Keep the effective user-facing behavior: one active element at a time.
+      Object.keys(nextEnabledRecord).forEach((selectedElement) => {
+        delete nextEnabledRecord[selectedElement];
+      });
+      nextEnabledRecord[element] = true;
+    } else {
+      nextEnabledRecord[element] = true;
+    }
+
+    enabledRecordRef.current = nextEnabledRecord;
+    setChangeOrigin('action');
+    setForwardOuterChangeState(true);
+    setLastAction(nextLastAction);
+    setEnabledRecord(nextEnabledRecord);
+  }, []);
 
   const actions = useMemo<PeriodicSelectionActions>(
     () => ({
@@ -241,72 +299,77 @@ export function PeriodicSelectionProvider({
         setForwardOuterChangeState(forwardChange);
       },
       setEnabledElements: (nextEnabledElements) => {
+        const next = { ...nextEnabledElements };
+        enabledRecordRef.current = next;
         setChangeOrigin('action');
         setLastAction(undefined);
-        setEnabledRecord((current) => {
-          const next = { ...nextEnabledElements };
-          return next;
-        });
+        setEnabledRecord(next);
       },
       setDisabledElements: (nextDisabledElements) => {
+        const next = { ...nextDisabledElements };
+        disabledRecordRef.current = next;
         setChangeOrigin('action');
-        setDisabledRecord({ ...nextDisabledElements });
+        setDisabledRecord(next);
       },
       setHiddenElements: (nextHiddenElements) => {
         setChangeOrigin('action');
         setHiddenRecord({ ...nextHiddenElements });
       },
       clear: () => {
+        enabledRecordRef.current = EMPTY_RECORD;
+        disabledRecordRef.current = EMPTY_RECORD;
         setChangeOrigin('action');
-        setEnabledRecord({});
-        setDisabledRecord({});
-        setHiddenRecord({});
+        setEnabledRecord(EMPTY_RECORD);
+        setDisabledRecord(EMPTY_RECORD);
+        setHiddenRecord(EMPTY_RECORD);
         setDetailedElementSymbol(null);
         setForwardOuterChangeState(true);
         setLastAction(undefined);
       },
       setDetailedElement,
       addEnabledElement: (element) => {
+        const next = { ...enabledRecordRef.current, [element]: true };
+        enabledRecordRef.current = next;
         setChangeOrigin('action');
         setLastAction(undefined);
-        setEnabledRecord((current) => ({ ...current, [element]: true }));
+        setEnabledRecord(next);
       },
       addDisabledElement: (element) => {
+        const next = { ...disabledRecordRef.current, [element]: true };
+        disabledRecordRef.current = next;
         setChangeOrigin('action');
-        setDisabledRecord((current) => ({ ...current, [element]: true }));
+        setDisabledRecord(next);
       },
       removeEnabledElement: (element) => {
+        const next = { ...enabledRecordRef.current };
+        delete next[element];
+        enabledRecordRef.current = next;
         setChangeOrigin('action');
         setLastAction(undefined);
-        setEnabledRecord((current) => {
-          const next = { ...current };
-          delete next[element];
-          return next;
-        });
+        setEnabledRecord(next);
       },
       removeDisabledElement: (element) => {
+        const next = { ...disabledRecordRef.current };
+        delete next[element];
+        disabledRecordRef.current = next;
         setChangeOrigin('action');
-        setDisabledRecord((current) => {
-          const next = { ...current };
-          delete next[element];
-          return next;
-        });
+        setDisabledRecord(next);
       },
       toggleEnabledElement: toggleElement,
       toggleDisabledElement: (element) => {
+        const next = { ...disabledRecordRef.current };
+        if (next[element]) {
+          delete next[element];
+        } else {
+          next[element] = true;
+        }
+        disabledRecordRef.current = next;
         setChangeOrigin('action');
-        setForwardOuterChangeState(selectionStyle === TableSelectionStyle.ENABLE_DISABLE);
-        setDisabledRecord((current) => {
-          const next = { ...current };
-          if (next[element]) {
-            delete next[element];
-          } else {
-            next[element] = true;
-          }
-          return next;
-        });
+        setForwardOuterChangeState(selectionStyleRef.current === TableSelectionStyle.ENABLE_DISABLE);
+        setDisabledRecord(next);
       },
       setMaxSelectionLimit: (limit) => {
+        maxSelectionLimitRef.current = limit;
         setMaxSelectionLimit(limit);
       },
     }),
@@ -317,6 +380,7 @@ export function PeriodicSelectionProvider({
     () => ({
       enabledRecord,
       disabledRecord,
+      defaultDisabledRecord,
       hiddenRecord,
       effectiveDisabledRecord,
       forwardOuterChange: forwardOuterChangeState,
@@ -327,6 +391,7 @@ export function PeriodicSelectionProvider({
     }),
     [
       actions,
+      defaultDisabledRecord,
       disabledRecord,
       effectiveDisabledRecord,
       enabledRecord,
@@ -356,13 +421,15 @@ export function PeriodicSelectionProvider({
 }
 
 export function PeriodicContext({
-  enabledElements = [],
-  disabledElements = [],
-  hiddenElements = [],
+  enabledElements = EMPTY_ELEMENTS,
+  disabledElements = EMPTY_ELEMENTS,
+  hiddenElements = EMPTY_ELEMENTS,
+  defaultDisabledElements,
   detailedElement = null,
   forwardOuterChange = true,
   maxElementSelectable = 5,
   selectionStyle = TableSelectionStyle.SELECT,
+  onSelectionLimitReached,
   children,
 }: PeriodicContextProps) {
   return (
@@ -370,10 +437,12 @@ export function PeriodicContext({
       enabledElements={enabledElements}
       disabledElements={disabledElements}
       hiddenElements={hiddenElements}
+      defaultDisabledElements={defaultDisabledElements}
       detailedElement={detailedElement}
       forwardOuterChange={forwardOuterChange}
       maxElementSelectable={maxElementSelectable}
       selectionStyle={selectionStyle}
+      onSelectionLimitReached={onSelectionLimitReached}
     >
       {children}
     </PeriodicSelectionProvider>

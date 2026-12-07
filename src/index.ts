@@ -8,3 +8,4 @@ export * from './components/PeriodicTableModeSwitcher';
 export * from './components/PeriodicTableFormulaButtons';
 export * from './components/TableFilter';
 export * from './components/Tooltip';
+export * from './i18n';

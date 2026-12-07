@@ -3,6 +3,7 @@ import { PeriodicContext, usePeriodicSelectionContext } from './PeriodicSelectio
 import { SelectableTable } from './SelectableTable';
 import { TableSelectionStyle } from './types';
 import { TableFilter } from '../TableFilter/TableFilter';
+import { PERIODIC_TABLE_ZH_NAMES } from '../../i18n';
 
 const SetEnabledElementsButton = () => {
   const { actions } = usePeriodicSelectionContext();
@@ -433,5 +434,137 @@ describe('SelectableTable compatibility', () => {
     await waitFor(() => {
       expect(handleDetailedElementChange).toHaveBeenLastCalledWith(null, null);
     });
+  });
+
+  it('allows overriding defaultDisabledElements to enable all 118 elements', () => {
+    const handleStateChange = vi.fn();
+
+    render(
+      <SelectableTable
+        maxElementSelectable={5}
+        defaultDisabledElements={[]}
+        onStateChange={handleStateChange}
+      />
+    );
+
+    const poButton = screen.getByTestId('periodic-element-Po');
+    expect(poButton).not.toHaveClass('ms-disabled');
+    expect(poButton).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.click(poButton);
+
+    expect(poButton).toHaveClass('ms-enabled');
+    expect(poButton).toHaveAttribute('aria-pressed', 'true');
+    expect(handleStateChange).toHaveBeenLastCalledWith({
+      enabledElements: ['Po'],
+      disabledElements: [],
+    });
+  });
+
+  it('invokes onSelectionLimitReached and annotates limit-disabled cells when maxElementSelectable > 1 is full', () => {
+    const handleLimitReached = vi.fn();
+
+    render(
+      <SelectableTable
+        maxElementSelectable={2}
+        onSelectionLimitReached={handleLimitReached}
+      />
+    );
+
+    fireEvent.click(screen.getByTestId('periodic-element-Li'));
+    fireEvent.click(screen.getByTestId('periodic-element-Fe'));
+
+    const oxygenButton = screen.getByTestId('periodic-element-O');
+    expect(oxygenButton).toHaveAttribute('data-limit-disabled', 'true');
+    expect(oxygenButton).toHaveAttribute('title', 'Maximum of 2 elements selected');
+
+    fireEvent.click(oxygenButton);
+    expect(handleLimitReached).toHaveBeenCalledTimes(1);
+    expect(handleLimitReached).toHaveBeenCalledWith({
+      element: 'O',
+      maxElementSelectable: 2,
+      enabledElements: ['Li', 'Fe'],
+    });
+  });
+
+  it('renders localized elementNames in tiles, detail card, and aria-label, and honors display toggles', () => {
+    const { rerender } = render(
+      <SelectableTable
+        maxElementSelectable={5}
+        elementNames={PERIODIC_TABLE_ZH_NAMES}
+        showElementName
+        showAtomicNumber={false}
+        responsive
+        theme="dark"
+      />
+    );
+
+    const root = document.querySelector('.ms-selectable-table');
+    expect(root).toHaveAttribute('data-responsive', 'true');
+    expect(root).toHaveAttribute('data-theme', 'dark');
+
+    const feButton = screen.getByTestId('periodic-element-Fe');
+    expect(feButton).toHaveAttribute('aria-label', '26 Fe 铁');
+    expect(feButton.querySelector('.ms-mat-name')).toHaveTextContent('铁');
+    expect(feButton.querySelector('.ms-mat-number')).toBeNull();
+
+    fireEvent.mouseEnter(feButton);
+    const detailPanel = document.querySelector('.ms-selectable-table-detail');
+    expect(detailPanel).toHaveTextContent('铁');
+
+    rerender(
+      <SelectableTable
+        maxElementSelectable={5}
+        elementNames={PERIODIC_TABLE_ZH_NAMES}
+        showDetailCard={false}
+      />
+    );
+    expect(document.querySelector('.ms-selectable-table-detail')).toBeNull();
+  });
+
+  it('supports roving tabIndex and arrow-key navigation across the periodic grid', () => {
+    render(<SelectableTable maxElementSelectable={5} />);
+
+    const hButton = screen.getByTestId('periodic-element-H');
+    const heButton = screen.getByTestId('periodic-element-He');
+    const liButton = screen.getByTestId('periodic-element-Li');
+
+    expect(hButton).toHaveAttribute('tabindex', '0');
+    expect(heButton).toHaveAttribute('tabindex', '-1');
+
+    hButton.focus();
+    fireEvent.keyDown(hButton, { key: 'ArrowRight' });
+    expect(document.activeElement).toBe(heButton);
+    expect(heButton).toHaveAttribute('tabindex', '0');
+    expect(hButton).toHaveAttribute('tabindex', '-1');
+
+    fireEvent.keyDown(heButton, { key: 'ArrowLeft' });
+    expect(document.activeElement).toBe(hButton);
+
+    fireEvent.keyDown(hButton, { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(liButton);
+
+    fireEvent.keyDown(liButton, { key: 'ArrowUp' });
+    expect(document.activeElement).toBe(hButton);
+
+    fireEvent.keyDown(hButton, { key: 'End' });
+    expect(document.activeElement).toBe(heButton);
+
+    fireEvent.keyDown(heButton, { key: 'Home' });
+    expect(document.activeElement).toBe(hButton);
+  });
+
+  it('does not reset internal state when parent rerenders with omitted default array props', () => {
+    const handleStateChange = vi.fn();
+    const { rerender } = render(
+      <SelectableTable maxElementSelectable={5} onStateChange={handleStateChange} />
+    );
+
+    fireEvent.click(screen.getByTestId('periodic-element-Li'));
+    expect(handleStateChange).toHaveBeenCalledTimes(2);
+
+    rerender(<SelectableTable maxElementSelectable={5} onStateChange={handleStateChange} className="rerendered" />);
+    expect(screen.getByTestId('periodic-element-Li')).toHaveClass('ms-enabled');
+    expect(handleStateChange).toHaveBeenCalledTimes(2);
   });
 });

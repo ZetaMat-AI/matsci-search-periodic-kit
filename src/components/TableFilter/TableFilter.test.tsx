@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { PeriodicContext } from '../SelectableTable/PeriodicSelectionContext';
 import { SelectableTable } from '../SelectableTable/SelectableTable';
+import { TABLE_FILTER_TEXTS_ZH_CN } from '../../i18n';
 import { TableFilter } from './TableFilter';
 
 describe('TableFilter', () => {
@@ -86,6 +87,48 @@ describe('TableFilter', () => {
     expect(screen.getByTestId('periodic-element-H')).toBeInTheDocument();
     expect(screen.getByTestId('periodic-element-Li')).toBeInTheDocument();
     expect(screen.queryByTestId('periodic-element-He')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('periodic-element-Fe')).not.toBeInTheDocument();
+  });
+
+  it('filters elements accurately by metal and nonmetal categories', () => {
+    render(
+      <PeriodicContext>
+        <TableFilter />
+        <SelectableTable maxElementSelectable={5} />
+      </PeriodicContext>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Metals' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Alkali' }));
+
+    expect(screen.getByTestId('periodic-element-Li')).toBeInTheDocument();
+    expect(screen.getByTestId('periodic-element-Na')).toBeInTheDocument();
+    expect(screen.queryByTestId('periodic-element-Fe')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('periodic-element-He')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Nonmetals' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Noble Gases' }));
+
+    expect(screen.getByTestId('periodic-element-He')).toBeInTheDocument();
+    expect(screen.getByTestId('periodic-element-Ne')).toBeInTheDocument();
+    expect(screen.queryByTestId('periodic-element-Li')).not.toBeInTheDocument();
+  });
+
+  it('keeps category filtering functional when labels are localized via texts.labels', () => {
+    render(
+      <PeriodicContext>
+        <TableFilter texts={TABLE_FILTER_TEXTS_ZH_CN} />
+        <SelectableTable maxElementSelectable={5} />
+      </PeriodicContext>
+    );
+
+    const metalsBtn = screen.getByRole('button', { name: '金属' });
+    expect(metalsBtn).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(metalsBtn);
+    expect(metalsBtn).toHaveAttribute('aria-pressed', 'true');
+
+    fireEvent.click(screen.getByRole('button', { name: '碱金属' }));
+    expect(screen.getByTestId('periodic-element-Li')).toBeInTheDocument();
     expect(screen.queryByTestId('periodic-element-Fe')).not.toBeInTheDocument();
   });
 });

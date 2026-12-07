@@ -1,8 +1,8 @@
 import clsx from 'clsx';
 import type { CSSProperties } from 'react';
 import type { MatElement } from '../../data/periodic-table/table-v2';
-import { TABLE_V2 } from '../../data/periodic-table/table-v2';
 import { categoryToClassName } from '../SelectableTable/selection-state';
+import { DEFAULT_ELEMENT_MAP } from '../SelectableTable/view-model';
 
 export enum DISPLAY_MODE {
   SIMPLE = 'ms-simple',
@@ -16,6 +16,13 @@ export interface PeriodicElementProps {
   color?: string;
   element: MatElement | string;
   displayMode?: DISPLAY_MODE;
+  /** Optional localized element name map keyed by symbol (e.g. `PERIODIC_TABLE_ZH_NAMES`). */
+  elementNames?: Record<string, string>;
+  /** Render the element name inside simple mode tiles as well. */
+  showElementName?: boolean;
+  /** Render atomic number inside tiles (defaults to `true`). */
+  showAtomicNumber?: boolean;
+  theme?: 'light' | 'dark';
   onElementClicked?: (e: MatElement) => void;
   onElementMouseOver?: (e: MatElement) => void;
   onElementMouseLeave?: (e: MatElement) => void;
@@ -25,8 +32,6 @@ export interface StandalonePeriodicComponentProps extends PeriodicElementProps {
   size: number;
 }
 
-const TABLE_DICO_V2 = Object.fromEntries(TABLE_V2.map((el) => [el.symbol, el])) as Record<string, MatElement>;
-
 export function StandalonePeriodicComponent({
   size,
   element,
@@ -35,15 +40,21 @@ export function StandalonePeriodicComponent({
   enabled = false,
   disabled = false,
   color,
+  elementNames,
+  showElementName = false,
+  showAtomicNumber = true,
+  theme,
   onElementClicked = () => undefined,
   onElementMouseOver = () => undefined,
   onElementMouseLeave = () => undefined,
 }: StandalonePeriodicComponentProps) {
-  const detail = typeof element === 'string' ? TABLE_DICO_V2[element] : element;
+  const detail = typeof element === 'string' ? DEFAULT_ELEMENT_MAP[element] : element;
 
   if (!detail) {
     return <div />;
   }
+
+  const resolvedName = elementNames?.[detail.symbol] ?? detail.name;
 
   const cl = {
     enabled: !hidden && enabled && !disabled,
@@ -56,8 +67,10 @@ export function StandalonePeriodicComponent({
     height: size,
   } satisfies CSSProperties;
 
+  const ariaLabel = [detail.number, detail.symbol, resolvedName].filter(Boolean).join(' ');
+
   return (
-    <div className="ms-element-wrapper" style={style}>
+    <div className="ms-element-wrapper msp-root" style={style} data-theme={theme}>
       <button
         type="button"
         className={clsx(
@@ -69,6 +82,7 @@ export function StandalonePeriodicComponent({
             'ms-disabled': cl.disabled,
             'ms-hidden': cl.hidden,
             'ms-mat-group': !!detail.hasGroup,
+            'ms-has-element-name': showElementName && displayMode === DISPLAY_MODE.SIMPLE && !detail.hasGroup,
           }
         )}
         onClick={() => (!detail.hasGroup ? onElementClicked(detail) : undefined)}
@@ -78,20 +92,25 @@ export function StandalonePeriodicComponent({
         onBlur={() => onElementMouseLeave(detail)}
         style={color ? { background: color } : undefined}
         disabled={cl.disabled || cl.hidden}
+        aria-label={ariaLabel}
+        aria-pressed={cl.enabled}
         aria-disabled={cl.disabled}
         aria-hidden={cl.hidden}
       >
         {displayMode === DISPLAY_MODE.SIMPLE ? (
           <>
-            <span className="ms-mat-number">{detail.number}</span>
+            {showAtomicNumber ? <span className="ms-mat-number">{detail.number}</span> : null}
             <span className="ms-mat-symbol">{detail.symbol}</span>
+            {showElementName && resolvedName && !detail.hasGroup ? (
+              <span className="ms-mat-name">{resolvedName}</span>
+            ) : null}
           </>
         ) : (
           <>
             <div className="ms-main-panel">
-              <div className="ms-mat-number">{detail.number}</div>
+              {showAtomicNumber ? <div className="ms-mat-number">{detail.number}</div> : null}
               <div className="ms-mat-symbol">{detail.symbol}</div>
-              <div className="ms-mat-name">{detail.name}</div>
+              <div className="ms-mat-name">{resolvedName}</div>
               {!detail.hasGroup ? <div className="ms-mat-weight">{detail.atomic_mass}</div> : null}
             </div>
             {detail.shells && !detail.hasGroup ? (

@@ -4,3 +4,4 @@ export * from './components/StandalonePeriodicComponent';
 export * from './components/PeriodicTableModeSwitcher';
 export * from './components/PeriodicTableFormulaButtons';
 export * from './components/TableFilter';
+export * from './i18n';
