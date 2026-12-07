@@ -172,7 +172,7 @@ Common periodic table layouts (`TableLayout`):
 - `TableLayout.MINI`
 - `TableLayout.MAP`
 
-## Styling & Theming
+## Styling, Responsive Layout & Theming
 
 Full stylesheet entry point:
 
@@ -188,11 +188,11 @@ Granular stylesheet entry points:
 - `@zetamat-ai/matsci-search-periodic-kit/styles/periodic-table.css`
 - `@zetamat-ai/matsci-search-periodic-kit/styles/composite.css`
 
-Design tokens are scoped to package root selectors rather than global `:root`. Override CSS custom properties on:
+All periodic table base rules are wrapped in `:where(...)` with zero `!important`, so host CSS overrides win naturally. Design tokens are scoped to package root selectors rather than global `:root`:
 
-- `.msp-theme`
-- `.msp-root`
-- `.msp-tooltip`
+- `.msp-theme` / `.msp-root` / `.msp-tooltip`
+- Built-in dark theme via `theme="dark"` prop, `data-theme="dark"`, or `.msp-theme-dark` / `.ms-theme-dark`
+- Built-in container-query responsive mode via `responsive` on `PeriodicTable` / `SelectableTable` (or `periodicTableResponsive` on `SearchBarWithPeriodicTable` / `MaterialsInput`)
 
 Common `data-slot` override hooks:
 
@@ -200,6 +200,7 @@ Common `data-slot` override hooks:
 - `data-slot="periodic-panel"`
 - `data-slot="periodic-table"`
 - `data-slot="periodic-grid"`
+- `data-slot="periodic-table-filter"`
 - `data-slot="tooltip"`
 
 Example host styling override:
@@ -208,11 +209,35 @@ Example host styling override:
 .msp-theme {
   --msp-color-primary: #0f766e;
   --msp-border-radius: 8px;
+  --ms-pt-cell-radius: 4px;
 }
 
 .msp-root [data-slot='periodic-grid'] {
   gap: 3px;
 }
+```
+
+## Internationalization (i18n), Accessibility & Icons
+
+- **Headless i18n + optional tree-shakeable presets**: Customize all UI strings via `texts`, localize element names in tiles, hover detail cards, and `aria-label` via `elementNames`, or import ready-made presets (`PERIODIC_KIT_PRESETS`, `PERIODIC_TABLE_ZH_NAMES`, `TABLE_FILTER_TEXTS_ZH_CN`, etc.).
+- **Display & selection controls**: Control tile display with `showElementName`, `showAtomicNumber`, and `showDetailCard`; override default unavailable elements with `defaultDisabledElements={[]}` (enables all 118 elements); handle selection caps with `onSelectionLimitReached`.
+- **Keyboard & ARIA**: The periodic grid supports roving `tabIndex` and `ArrowUp` / `ArrowDown` / `ArrowLeft` / `ArrowRight` / `Home` / `End` navigation, `aria-pressed` on element buttons and filter controls, and semantic `role="tab"` buttons on mode tabs.
+- **Zero external icon dependency**: All built-in icons are lightweight inline SVGs (no `lucide-react` runtime dependency) and can be customized via `icons` / `periodicTableToggleIcon` / `wildcardIcon` / `arrowIcon`.
+
+```tsx
+import {
+  PeriodicTable,
+  PERIODIC_KIT_PRESETS,
+} from '@zetamat-ai/matsci-search-periodic-kit/periodic-table';
+
+<PeriodicTable
+  responsive
+  theme="dark"
+  showElementName
+  defaultDisabledElements={[]}
+  elementNames={PERIODIC_KIT_PRESETS['zh-CN'].elementNames}
+  texts={PERIODIC_KIT_PRESETS['zh-CN'].selectableTable}
+/>;
 ```
 
 ## Bundle Size & Integration Tips

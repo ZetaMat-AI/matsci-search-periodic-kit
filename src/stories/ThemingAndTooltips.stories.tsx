@@ -72,90 +72,86 @@ function ThemingAndTooltipsView() {
       <div className="msp-story-stack">
         <div className="msp-story-grid-2">
           {THEME_DEMOS.map((theme) => (
-            <section key={theme.id} className="msp-story-card">
-              <div className="msp-story-card-header">
-                <h2 className="msp-story-card-title">{t(theme.title)}</h2>
-                <p className="msp-story-card-subtitle">
+            <section key={theme.id} className="msp-story-section">
+              <div>
+                <h2 className="msp-story-section-title">{t(theme.title)}</h2>
+                <p className="msp-story-section-subtitle">
                   <code>{theme.cssSnippet}</code>
                 </p>
               </div>
-              <div className="msp-story-card-body">
-                <div className={`msp-theme ${theme.className}`}>
-                  <SearchBar
-                    value={values[theme.id] ?? ''}
-                    onChange={(next) =>
-                      setValues((prev) => ({
-                        ...prev,
-                        [theme.id]: next,
-                      }))
-                    }
-                    placeholder={localized.placeholder}
-                    submitButtonText={localized.submitButtonText}
-                    texts={localized.texts}
-                    showTypeDropdown
-                    showSubmitButton
-                    allowedInputTypes={[
-                      MaterialsInputType.FORMULA,
-                      MaterialsInputType.ELEMENTS,
-                      MaterialsInputType.CHEMICAL_SYSTEM,
-                      MaterialsInputType.MID,
-                    ]}
-                  />
-                </div>
+              <div className={`msp-theme ${theme.className}`}>
+                <SearchBar
+                  value={values[theme.id] ?? ''}
+                  onChange={(next) =>
+                    setValues((prev) => ({
+                      ...prev,
+                      [theme.id]: next,
+                    }))
+                  }
+                  placeholder={localized.placeholder}
+                  submitButtonText={localized.submitButtonText}
+                  texts={localized.texts}
+                  showTypeDropdown
+                  showSubmitButton
+                  allowedInputTypes={[
+                    MaterialsInputType.FORMULA,
+                    MaterialsInputType.ELEMENTS,
+                    MaterialsInputType.CHEMICAL_SYSTEM,
+                    MaterialsInputType.MID,
+                  ]}
+                />
               </div>
             </section>
           ))}
         </div>
 
-        <section className="msp-story-card">
-          <div className="msp-story-card-header">
-            <h2 className="msp-story-card-title">
+        <section className="msp-story-section">
+          <div>
+            <h2 className="msp-story-section-title">
               {t({ en: 'Standalone Tooltip Primitive', 'zh-CN': '独立 Tooltip 组件原语' })}
             </h2>
-            <p className="msp-story-card-subtitle">
+            <p className="msp-story-section-subtitle">
               {t({
                 en: 'Exported via `@zetamat-ai/matsci-search-periodic-kit/tooltip` and powered by `@base-ui/react`. Hover the triggers below.',
                 'zh-CN': '通过 `@zetamat-ai/matsci-search-periodic-kit/tooltip` 按需导出，底层基于 `@base-ui/react`。将鼠标悬停在下方按钮查看效果。',
               })}
             </p>
           </div>
-          <div className="msp-story-card-body">
-            <div className="msp-tooltip-demo-grid">
-              {(['top', 'right', 'bottom', 'left'] as const).map((place) => (
-                <Tooltip
-                  key={place}
-                  place={place}
-                  trigger={
-                    <button type="button" className="msp-chip">
-                      {t({
-                        en: `Hover (${place})`,
-                        'zh-CN': `悬停方向：${place}`,
-                      })}
-                    </button>
-                  }
-                >
-                  {t({
-                    en: `Tooltip positioned on the ${place} side.`,
-                    'zh-CN': `显示在 ${place} 方向的轻量 Tooltip 提示。`,
-                  })}
-                </Tooltip>
-              ))}
+          <div className="msp-tooltip-demo-grid">
+            {(['top', 'right', 'bottom', 'left'] as const).map((place) => (
               <Tooltip
-                place="top"
-                multiline
-                clickable
+                key={place}
+                place={place}
                 trigger={
-                  <button type="button" className="msp-chip is-active">
-                    {t({ en: 'Multiline + Hoverable', 'zh-CN': '多行 + 可悬停交互' })}
+                  <button type="button" className="msp-chip">
+                    {t({
+                      en: `Hover (${place})`,
+                      'zh-CN': `悬停方向：${place}`,
+                    })}
                   </button>
                 }
               >
                 {t({
-                  en: 'Useful for explaining chemical system notation such as Li-Fe-P-O or wildcard formulas like Fe*O*.',
-                  'zh-CN': '适合用于解释化学体系写法（如 Li-Fe-P-O）或通配化学式（如 Fe*O*）。',
+                  en: `Tooltip positioned on the ${place} side.`,
+                  'zh-CN': `显示在 ${place} 方向的轻量 Tooltip 提示。`,
                 })}
               </Tooltip>
-            </div>
+            ))}
+            <Tooltip
+              place="top"
+              multiline
+              clickable
+              trigger={
+                <button type="button" className="msp-chip is-active">
+                  {t({ en: 'Multiline + Hoverable', 'zh-CN': '多行 + 可悬停交互' })}
+                </button>
+              }
+            >
+              {t({
+                en: 'Useful for explaining chemical system notation such as Li-Fe-P-O or wildcard formulas like Fe*O*.',
+                'zh-CN': '适合用于解释化学体系写法（如 Li-Fe-P-O）或通配化学式（如 Fe*O*）。',
+              })}
+            </Tooltip>
           </div>
         </section>
       </div>

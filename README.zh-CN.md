@@ -170,7 +170,7 @@ export function PeriodicTableExample() {
 - `TableLayout.MINI`
 - `TableLayout.MAP`
 
-## 样式使用方式
+## 样式、响应式与主题定制
 
 完整样式入口：
 
@@ -186,11 +186,11 @@ import '@zetamat-ai/matsci-search-periodic-kit/style.css';
 - `@zetamat-ai/matsci-search-periodic-kit/styles/periodic-table.css`
 - `@zetamat-ai/matsci-search-periodic-kit/styles/composite.css`
 
-这个包的设计 token 不会写到全局 `:root`，而是作用在自己的根节点上。你可以在这些选择器上覆盖变量：
+周期表核心样式统一使用 `:where(...)` 低权重作用域且不包含 `!important`，宿主覆盖样式无需再靠 `!important` 硬盖。设计 token 作用在包根节点上而非全局 `:root`：
 
-- `.msp-theme`
-- `.msp-root`
-- `.msp-tooltip`
+- 作用域选择器：`.msp-theme`、`.msp-root`、`.msp-tooltip`
+- 内置深色主题：支持 `theme="dark"` prop、`data-theme="dark"` 或 `.msp-theme-dark` / `.ms-theme-dark`
+- 内置容器查询自适应：在 `PeriodicTable` / `SelectableTable` 开启 `responsive`（或在 `SearchBarWithPeriodicTable` / `MaterialsInput` 开启 `periodicTableResponsive`）即可自适应任意宽度的侧边栏或弹窗容器
 
 常用覆盖锚点：
 
@@ -198,6 +198,7 @@ import '@zetamat-ai/matsci-search-periodic-kit/style.css';
 - `data-slot="periodic-panel"`
 - `data-slot="periodic-table"`
 - `data-slot="periodic-grid"`
+- `data-slot="periodic-table-filter"`
 - `data-slot="tooltip"`
 
 宿主样式覆盖示例：
@@ -206,11 +207,35 @@ import '@zetamat-ai/matsci-search-periodic-kit/style.css';
 .msp-theme {
   --msp-color-primary: #0f766e;
   --msp-border-radius: 8px;
+  --ms-pt-cell-radius: 4px;
 }
 
 .msp-root [data-slot='periodic-grid'] {
   gap: 3px;
 }
+```
+
+## 国际化（i18n）、无障碍与图标
+
+- **Headless 文案 + 可按需摇树的语言预设**：支持通过 `texts` 覆写全部文案、`elementNames` 自定义元素名称（同步作用于元素格、悬停详情卡和 `aria-label`），并按需导出开箱即用的语言预设（`PERIODIC_KIT_PRESETS`、`PERIODIC_TABLE_ZH_NAMES`、`TABLE_FILTER_TEXTS_ZH_CN` 等）。
+- **展示与选择能力可配置**：提供 `showElementName`、`showAtomicNumber`、`showDetailCard` 控制元素格与详情卡片显隐；支持 `defaultDisabledElements={[]}` 放开全部 118 个元素；提供 `onSelectionLimitReached` 回调响应上限提示。
+- **键盘导航与 ARIA**：周期表支持 roving `tabIndex` 与方向键（`ArrowUp` / `ArrowDown` / `ArrowLeft` / `ArrowRight` / `Home` / `End`）网格导航，元素与筛选按钮支持 `aria-pressed`，模式切换器采用语义化 `<button role="tab">`。
+- **零外部图标依赖**：内置图标全部为轻量内联 SVG（不再依赖 `lucide-react`），并支持通过 `icons` / `periodicTableToggleIcon` / `wildcardIcon` / `arrowIcon` 按需替换。
+
+```tsx
+import {
+  PeriodicTable,
+  PERIODIC_KIT_PRESETS,
+} from '@zetamat-ai/matsci-search-periodic-kit/periodic-table';
+
+<PeriodicTable
+  responsive
+  theme="dark"
+  showElementName
+  defaultDisabledElements={[]}
+  elementNames={PERIODIC_KIT_PRESETS['zh-CN'].elementNames}
+  texts={PERIODIC_KIT_PRESETS['zh-CN'].selectableTable}
+/>;
 ```
 
 ## 体积与接入建议

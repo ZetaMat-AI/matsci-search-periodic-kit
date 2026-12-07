@@ -3,6 +3,7 @@ import { type ComponentType, useMemo, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { PeriodicTable, type PeriodicTableProps } from '../components/PeriodicTable';
 import { TableLayout } from '../components/SelectableTable';
+import { PERIODIC_TABLE_ZH_NAMES } from '../i18n';
 import { TABLE_V2 } from '../data/periodic-table/table-v2';
 import { useStoryLocale } from './storyI18n';
 import { StoryShell } from './storyShell';
@@ -69,6 +70,9 @@ function StyledReferenceView(args: PeriodicTableReferenceStoryProps) {
           {...tableArgs}
           className={clsx('ms-pt-reference-table', tableArgs.className)}
           forceTableLayout={TableLayout.FULL}
+          showElementName
+          showDetailCard={false}
+          elementNames={resolvedLocale === 'zh-CN' ? PERIODIC_TABLE_ZH_NAMES : undefined}
           hiddenElements={hiddenElements}
           enabledElements={enabledElements}
           onStateChange={(nextState) => {

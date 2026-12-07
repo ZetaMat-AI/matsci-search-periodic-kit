@@ -45,30 +45,26 @@ function CompositeStoryView(args: SearchBarWithPeriodicTableProps) {
         'zh-CN': '支持按需展开（TOGGLE）或常驻编辑面板（FOCUS）的完整材料检索输入组件。',
       })}
     >
-      <section className="msp-story-card">
-        <div className="msp-story-card-body">
-          <div style={{ maxWidth: 1120 }}>
-            <SearchBarWithPeriodicTable
-              {...args}
-              placeholder={args.placeholder ?? localized.placeholder}
-              submitButtonText={args.submitButtonText ?? localized.submitButtonText}
-              elementsSelectHelpText={
-                args.elementsSelectHelpText ?? localized.elementsSelectHelpText
-              }
-              chemicalSystemSelectHelpText={
-                args.chemicalSystemSelectHelpText ?? localized.chemicalSystemSelectHelpText
-              }
-              texts={args.texts ?? localized.texts}
-              helpItems={args.helpItems ?? localized.helpItems}
-              value={value}
-              onChange={setValue}
-              onSubmit={(_event, nextValue) => {
-                setValue(nextValue ?? '');
-              }}
-            />
-          </div>
-        </div>
-      </section>
+      <div style={{ maxWidth: 960 }}>
+        <SearchBarWithPeriodicTable
+          {...args}
+          placeholder={args.placeholder ?? localized.placeholder}
+          submitButtonText={args.submitButtonText ?? localized.submitButtonText}
+          elementsSelectHelpText={
+            args.elementsSelectHelpText ?? localized.elementsSelectHelpText
+          }
+          chemicalSystemSelectHelpText={
+            args.chemicalSystemSelectHelpText ?? localized.chemicalSystemSelectHelpText
+          }
+          texts={args.texts ?? localized.texts}
+          helpItems={args.helpItems ?? localized.helpItems}
+          value={value}
+          onChange={setValue}
+          onSubmit={(_event, nextValue) => {
+            setValue(nextValue ?? '');
+          }}
+        />
+      </div>
     </StoryShell>
   );
 }

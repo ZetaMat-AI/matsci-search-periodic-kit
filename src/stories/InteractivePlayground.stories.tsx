@@ -179,92 +179,75 @@ function InteractivePlaygroundView() {
           </div>
         </div>
 
-        <section className="msp-story-card">
-          <div className="msp-story-card-header">
-            <h2 className="msp-story-card-title">SearchBarWithPeriodicTable</h2>
-            <p className="msp-story-card-subtitle">
-              {t({
-                en: 'Type directly in the input or click elements on the periodic table to build formulas, element sets, or chemical systems.',
-                'zh-CN': '可直接在搜索框输入，或点击下方元素周期表快速拼装化学式、元素集合与化学体系。',
-              })}
-            </p>
-          </div>
-          <div className="msp-story-card-body">
-            <div style={{ maxWidth: 1180 }}>
-              <SearchBarWithPeriodicTable
-                value={value}
-                type={inputType}
-                onChange={setValue}
-                onInputTypeChange={setInputType}
-                onSubmit={(_event, nextValue) => {
-                  const submitted = nextValue ?? value;
-                  setValue(submitted);
-                  setSubmissions((prev) => [
-                    {
-                      value: submitted,
-                      type: inputType,
-                      time: new Date().toLocaleTimeString(),
-                    },
-                    ...prev.slice(0, 4),
-                  ]);
-                }}
-                periodicTableMode={periodicTableMode}
-                periodicTableLayout={periodicTableLayout}
-                showTypeDropdown={showTypeDropdown}
-                showSubmitButton={showSubmitButton}
-                hideWildcardButton={hideWildcardButton}
-                maxElementSelectable={maxElementSelectable}
-                allowedInputTypes={[
-                  MaterialsInputType.FORMULA,
-                  MaterialsInputType.ELEMENTS,
-                  MaterialsInputType.CHEMICAL_SYSTEM,
-                  MaterialsInputType.MID,
-                  MaterialsInputType.SMILES,
-                ]}
-                materialIdPrefixes={['mp-', 'mvc-', 'zm-']}
-                placeholder={localized.placeholder}
-                submitButtonText={localized.submitButtonText}
-                elementsSelectHelpText={localized.elementsSelectHelpText}
-                chemicalSystemSelectHelpText={localized.chemicalSystemSelectHelpText}
-                texts={localized.texts}
-                helpItems={localized.helpItems}
-              />
-            </div>
-          </div>
-        </section>
-
-        <section className="msp-story-card">
-          <div className="msp-story-card-header">
-            <h2 className="msp-story-card-title">
-              {t({ en: 'Live State & Submit Inspector', 'zh-CN': '实时状态与提交事件观测' })}
-            </h2>
-          </div>
-          <div className="msp-story-card-body">
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 12 }}>
-              <span className="msp-status-pill">
-                {t({ en: 'Current Value', 'zh-CN': '当前值' })}: <code>{value || '(empty)'}</code>
-              </span>
-              <span className="msp-status-pill">
-                {t({ en: 'Detected Type', 'zh-CN': '识别类型' })}: <code>{inputType}</code>
-              </span>
-              <span className="msp-status-pill">
-                {t({ en: 'Submissions', 'zh-CN': '提交次数' })}: <code>{submissions.length}</code>
-              </span>
-            </div>
-            <pre className="msp-code-box">
-              {JSON.stringify(
+        <div style={{ maxWidth: 1080 }}>
+          <SearchBarWithPeriodicTable
+            value={value}
+            type={inputType}
+            onChange={setValue}
+            onInputTypeChange={setInputType}
+            onSubmit={(_event, nextValue) => {
+              const submitted = nextValue ?? value;
+              setValue(submitted);
+              setSubmissions((prev) => [
                 {
-                  value,
-                  inputType,
-                  periodicTableMode,
-                  periodicTableLayout,
-                  recentSubmissions: submissions,
+                  value: submitted,
+                  type: inputType,
+                  time: new Date().toLocaleTimeString(),
                 },
-                null,
-                2
-              )}
-            </pre>
+                ...prev.slice(0, 4),
+              ]);
+            }}
+            periodicTableMode={periodicTableMode}
+            periodicTableLayout={periodicTableLayout}
+            showTypeDropdown={showTypeDropdown}
+            showSubmitButton={showSubmitButton}
+            hideWildcardButton={hideWildcardButton}
+            maxElementSelectable={maxElementSelectable}
+            allowedInputTypes={[
+              MaterialsInputType.FORMULA,
+              MaterialsInputType.ELEMENTS,
+              MaterialsInputType.CHEMICAL_SYSTEM,
+              MaterialsInputType.MID,
+              MaterialsInputType.SMILES,
+            ]}
+            materialIdPrefixes={['mp-', 'mvc-', 'zm-']}
+            placeholder={localized.placeholder}
+            submitButtonText={localized.submitButtonText}
+            elementsSelectHelpText={localized.elementsSelectHelpText}
+            chemicalSystemSelectHelpText={localized.chemicalSystemSelectHelpText}
+            texts={localized.texts}
+            helpItems={localized.helpItems}
+          />
+        </div>
+
+        <section className="msp-story-section">
+          <h2 className="msp-story-section-title">
+            {t({ en: 'Live State & Submit Inspector', 'zh-CN': '实时状态与提交事件观测' })}
+          </h2>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            <span className="msp-status-pill">
+              {t({ en: 'Current Value', 'zh-CN': '当前值' })}: <code>{value || '(empty)'}</code>
+            </span>
+            <span className="msp-status-pill">
+              {t({ en: 'Detected Type', 'zh-CN': '识别类型' })}: <code>{inputType}</code>
+            </span>
+            <span className="msp-status-pill">
+              {t({ en: 'Submissions', 'zh-CN': '提交次数' })}: <code>{submissions.length}</code>
+            </span>
           </div>
+          <pre className="msp-code-box">
+            {JSON.stringify(
+              {
+                value,
+                inputType,
+                periodicTableMode,
+                periodicTableLayout,
+                recentSubmissions: submissions,
+              },
+              null,
+              2
+            )}
+          </pre>
         </section>
       </div>
     </StoryShell>

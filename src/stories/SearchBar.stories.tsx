@@ -44,24 +44,20 @@ function SearchBarStoryView({
         'zh-CN': '轻量级材料检索输入框，自动识别化学式、元素列表、化学体系与 Material ID。',
       })}
     >
-      <section className="msp-story-card">
-        <div className="msp-story-card-body">
-          <div style={{ maxWidth: 920 }}>
-            <SearchBar
-              {...args}
-              placeholder={args.placeholder ?? localized.placeholder}
-              submitButtonText={args.submitButtonText ?? localized.submitButtonText}
-              texts={args.texts ?? localized.texts}
-              helpItems={withHelp ? localized.helpItems : args.helpItems}
-              value={value}
-              onChange={setValue}
-              onSubmit={(_event, nextValue) => {
-                setValue(nextValue ?? '');
-              }}
-            />
-          </div>
-        </div>
-      </section>
+      <div style={{ maxWidth: 860 }}>
+        <SearchBar
+          {...args}
+          placeholder={args.placeholder ?? localized.placeholder}
+          submitButtonText={args.submitButtonText ?? localized.submitButtonText}
+          texts={args.texts ?? localized.texts}
+          helpItems={withHelp ? localized.helpItems : args.helpItems}
+          value={value}
+          onChange={setValue}
+          onSubmit={(_event, nextValue) => {
+            setValue(nextValue ?? '');
+          }}
+        />
+      </div>
     </StoryShell>
   );
 }

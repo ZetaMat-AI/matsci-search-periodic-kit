@@ -2,12 +2,10 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  width: 1440px;
-  min-width: 1440px;
-  max-width: 1440px;
-  overflow-x: visible;
-  padding: 1.5rem;
-  background: #fff;
+  width: 100%;
+  overflow-x: auto;
+  padding: 4px 0;
+  background: transparent;
   box-sizing: border-box;
 }
 
@@ -58,7 +56,7 @@
   border: 0;
   outline: 0;
   border-radius: 2px;
-  background: transparent !important;
+  background: transparent;
   box-shadow: none;
   color: #20242b;
   font-family:
@@ -70,10 +68,6 @@
     color 120ms ease,
     opacity 120ms ease;
   filter: none;
-}
-
-.ms-pt-reference-table .ms-mat-element::before {
-  display: none;
 }
 
 .ms-pt-reference-table .ms-mat-element::after {
@@ -96,7 +90,7 @@
   transform: none;
   background:
     linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)),
-    var(--ms-pt-reference-accent, #c8ccd2) !important;
+    var(--ms-pt-reference-accent, #c8ccd2);
   box-shadow: 0 8px 18px -14px rgba(32, 36, 43, 0.7);
 }
 
@@ -113,7 +107,7 @@
 .ms-pt-reference-table .ms-mat-element.ms-enabled {
   background:
     linear-gradient(rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.86)),
-    var(--ms-pt-reference-accent, #c8ccd2) !important;
+    var(--ms-pt-reference-accent, #c8ccd2);
   box-shadow: none;
   filter: none;
 }
@@ -122,7 +116,7 @@
 .ms-pt-reference-table .ms-mat-element.ms-enabled:not(.ms-disabled):focus-visible {
   background:
     linear-gradient(rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.86)),
-    var(--ms-pt-reference-accent, #c8ccd2) !important;
+    var(--ms-pt-reference-accent, #c8ccd2);
   box-shadow: 0 8px 18px -14px rgba(32, 36, 43, 0.7);
 }
 
@@ -134,7 +128,7 @@
 .ms-pt-reference-table .ms-mat-element[data-last-action='deselect'],
 .ms-pt-reference-table .ms-mat-element[data-last-action='deselect']:hover,
 .ms-pt-reference-table .ms-mat-element[data-last-action='deselect']:focus-visible {
-  background: transparent !important;
+  background: transparent;
   transform: none;
   box-shadow: none;
 }
@@ -181,30 +175,7 @@
   transition: color 120ms ease;
 }
 
-.ms-pt-reference-story-shell[data-locale='zh-CN'] .ms-pt-reference-table .ms-mat-name-zh {
-  position: absolute;
-  left: 0.16rem;
-  right: 0.14rem;
-  bottom: var(--ms-pt-reference-name-bottom);
-  z-index: 1;
-  display: block;
-  overflow: hidden;
-  color: #525a66;
-  font-size: var(--ms-pt-reference-name-font-size);
-  font-weight: 500;
-  line-height: 1;
-  text-align: left;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  transition: color 120ms ease;
-}
-
-.ms-pt-reference-story-shell[data-locale='en-US'] .ms-pt-reference-table .ms-mat-name-zh,
-.ms-pt-reference-table .ms-mat-group .ms-mat-name-zh {
-  display: none;
-}
-
-.ms-pt-reference-story-shell[data-locale='en-US'] .ms-pt-reference-table .ms-mat-name-en {
+.ms-pt-reference-table .ms-mat-element .ms-mat-name {
   position: absolute;
   left: 0.16rem;
   right: 0.14rem;
@@ -227,20 +198,13 @@
   color: #596270;
 }
 
-.ms-pt-reference-table .ms-mat-element:not(.ms-disabled):hover .ms-mat-name-zh,
-.ms-pt-reference-table .ms-mat-element:not(.ms-disabled):hover .ms-mat-name-en,
-.ms-pt-reference-table .ms-mat-element:not(.ms-disabled):focus-visible .ms-mat-name-zh,
-.ms-pt-reference-table .ms-mat-element:not(.ms-disabled):focus-visible .ms-mat-name-en {
+.ms-pt-reference-table .ms-mat-element:not(.ms-disabled):hover .ms-mat-name,
+.ms-pt-reference-table .ms-mat-element:not(.ms-disabled):focus-visible .ms-mat-name {
   color: #434b56;
 }
 
-.ms-pt-reference-story-shell[data-locale='zh-CN'] .ms-pt-reference-table .ms-mat-name-en,
-.ms-pt-reference-table .ms-mat-group .ms-mat-name-en {
-  display: none;
-}
-
 .ms-pt-reference-table .ms-mat-group.ms-mat-element .ms-mat-number {
-  display: block !important;
+  display: block;
   top: var(--ms-pt-reference-group-number-top);
   left: 0.16rem;
   font-size: var(--ms-pt-reference-number-font-size);
@@ -256,12 +220,12 @@
   width: calc(100% - 0.32rem);
   height: auto;
   overflow: visible;
-  font-size: 0.98rem !important;
+  font-size: 0.98rem;
   font-weight: 700;
   line-height: 1.04;
   text-overflow: clip;
   white-space: nowrap;
-  text-align: left !important;
+  text-align: left;
 }
 
 .ms-pt-reference-table .ms-mat-element[data-element-group='1'] {

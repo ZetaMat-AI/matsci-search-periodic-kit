@@ -37,33 +37,31 @@ function PeriodicTableStoryView(args: PeriodicTableProps) {
         'zh-CN': '支持 Full、Compact、Mini 多种密度的交互式元素周期表，可灵活限制最大可选元素数量。',
       })}
     >
-      <section className="msp-story-card">
-        <div className="msp-story-card-body">
-          <div style={{ overflowX: 'auto', paddingBottom: 8 }}>
-            <div style={{ minWidth }}>
-              <PeriodicTable
-                {...args}
-                enabledElements={enabledElements}
-                onStateChange={(nextState) => {
-                  setEnabledElements(
-                    Array.isArray(nextState) ? nextState : nextState.enabledElements
-                  );
-                }}
-              />
-            </div>
-          </div>
-          <div style={{ marginTop: 14 }}>
-            <span className="msp-status-pill">
-              {t({ en: 'Selected elements', 'zh-CN': '已选元素' })}:{' '}
-              <code>
-                {enabledElements.length > 0
-                  ? enabledElements.join(', ')
-                  : t({ en: 'None', 'zh-CN': '无' })}
-              </code>
-            </span>
+      <div className="msp-story-stack">
+        <div style={{ overflowX: 'auto', paddingBottom: 4 }}>
+          <div style={{ minWidth }}>
+            <PeriodicTable
+              {...args}
+              enabledElements={enabledElements}
+              onStateChange={(nextState) => {
+                setEnabledElements(
+                  Array.isArray(nextState) ? nextState : nextState.enabledElements
+                );
+              }}
+            />
           </div>
         </div>
-      </section>
+        <div>
+          <span className="msp-status-pill">
+            {t({ en: 'Selected elements', 'zh-CN': '已选元素' })}:{' '}
+            <code>
+              {enabledElements.length > 0
+                ? enabledElements.join(', ')
+                : t({ en: 'None', 'zh-CN': '无' })}
+            </code>
+          </span>
+        </div>
+      </div>
     </StoryShell>
   );
 }
