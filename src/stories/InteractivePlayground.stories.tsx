@@ -37,7 +37,7 @@ function InteractivePlaygroundView() {
   const [value, setValue] = useState('LiFePO4');
   const [inputType, setInputType] = useState<MaterialsInputTypeId>(MaterialsInputType.FORMULA);
   const [periodicTableMode, setPeriodicTableMode] = useState<PeriodicTableMode>(
-    PeriodicTableMode.FOCUS
+    PeriodicTableMode.TOGGLE
   );
   const [periodicTableLayout, setPeriodicTableLayout] = useState<TableLayout>(TableLayout.COMPACT);
   const [showTypeDropdown, setShowTypeDropdown] = useState(true);
@@ -65,73 +65,72 @@ function InteractivePlaygroundView() {
     >
       <div className="msp-story-stack">
         <div className="msp-control-bar">
-          <div className="msp-control-group">
-            <span className="msp-control-label">
-              {t({ en: 'Quick Query Presets', 'zh-CN': '快捷查询样例' })}
-            </span>
-            <div className="msp-chip-row">
-              {QUERY_PRESETS.map((preset) => (
-                <button
-                  key={preset.label}
-                  type="button"
-                  className={`msp-chip ${value === preset.label ? 'is-active' : ''}`}
-                  onClick={() => setValue(preset.label)}
-                >
-                  <span>{preset.label}</span>
-                  <span style={{ opacity: 0.72, fontWeight: 500 }}>· {t(preset.hint)}</span>
+          <div className="msp-control-row">
+            <div className="msp-control-group">
+              <span className="msp-control-label">
+                {t({ en: 'Presets', 'zh-CN': '快捷样例' })}
+              </span>
+              <div className="msp-chip-row">
+                {QUERY_PRESETS.map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    className={`msp-chip ${value === preset.label ? 'is-active' : ''}`}
+                    onClick={() => setValue(preset.label)}
+                  >
+                    <span>{preset.label}</span>
+                    <span style={{ opacity: 0.72, fontWeight: 400 }}>· {t(preset.hint)}</span>
+                  </button>
+                ))}
+                <button type="button" className="msp-chip" onClick={() => setValue('')}>
+                  {t({ en: 'Clear', 'zh-CN': '清空' })}
                 </button>
-              ))}
-              <button type="button" className="msp-chip" onClick={() => setValue('')}>
-                {t({ en: 'Clear', 'zh-CN': '清空' })}
-              </button>
+              </div>
             </div>
           </div>
 
-          <div className="msp-control-group">
-            <span className="msp-control-label">
-              {t({ en: 'Periodic Table Mode', 'zh-CN': '周期表交互模式' })}
-            </span>
-            <div className="msp-chip-row">
-              {[
-                { value: PeriodicTableMode.FOCUS, label: 'FOCUS' },
-                { value: PeriodicTableMode.TOGGLE, label: 'TOGGLE' },
-                { value: PeriodicTableMode.NONE, label: 'NONE' },
-              ].map((item) => (
-                <button
-                  key={item.value}
-                  type="button"
-                  className={`msp-chip ${periodicTableMode === item.value ? 'is-active' : ''}`}
-                  onClick={() => setPeriodicTableMode(item.value)}
-                >
-                  {item.label}
-                </button>
-              ))}
+          <div className="msp-control-row">
+            <div className="msp-control-group">
+              <span className="msp-control-label">
+                {t({ en: 'Mode', 'zh-CN': '模式' })}
+              </span>
+              <div className="msp-segmented">
+                {[
+                  { value: PeriodicTableMode.TOGGLE, label: 'TOGGLE' },
+                  { value: PeriodicTableMode.FOCUS, label: 'FOCUS' },
+                  { value: PeriodicTableMode.NONE, label: 'NONE' },
+                ].map((item) => (
+                  <button
+                    key={item.value}
+                    type="button"
+                    className={periodicTableMode === item.value ? 'is-active' : undefined}
+                    onClick={() => setPeriodicTableMode(item.value)}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div className="msp-control-group">
-            <span className="msp-control-label">
-              {t({ en: 'Table Layout', 'zh-CN': '周期表布局' })}
-            </span>
-            <div className="msp-chip-row">
-              {[TableLayout.FULL, TableLayout.COMPACT, TableLayout.MINI].map((layout) => (
-                <button
-                  key={layout}
-                  type="button"
-                  className={`msp-chip ${periodicTableLayout === layout ? 'is-active' : ''}`}
-                  onClick={() => setPeriodicTableLayout(layout)}
-                >
-                  {layout.toUpperCase()}
-                </button>
-              ))}
+            <div className="msp-control-group">
+              <span className="msp-control-label">
+                {t({ en: 'Layout', 'zh-CN': '布局' })}
+              </span>
+              <div className="msp-segmented">
+                {[TableLayout.FULL, TableLayout.COMPACT, TableLayout.MINI].map((layout) => (
+                  <button
+                    key={layout}
+                    type="button"
+                    className={periodicTableLayout === layout ? 'is-active' : undefined}
+                    onClick={() => setPeriodicTableLayout(layout)}
+                  >
+                    {layout.toUpperCase()}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div className="msp-control-group">
-            <span className="msp-control-label">
-              {t({ en: 'Options', 'zh-CN': '功能开关' })}
-            </span>
-            <div className="msp-chip-row" style={{ gap: 12, paddingTop: 4 }}>
+            <div className="msp-control-group">
               <label className="msp-checkbox-item">
                 <input
                   type="checkbox"
@@ -157,16 +156,11 @@ function InteractivePlaygroundView() {
                 <span>{t({ en: 'Wildcard (*)', 'zh-CN': '通配符按钮' })}</span>
               </label>
               <label className="msp-checkbox-item">
-                <span>{t({ en: 'Max elements:', 'zh-CN': '最多可选：' })}</span>
+                <span>{t({ en: 'Max:', 'zh-CN': '上限：' })}</span>
                 <select
+                  className="msp-select-inline"
                   value={maxElementSelectable}
                   onChange={(e) => setMaxElementSelectable(Number(e.target.value))}
-                  style={{
-                    borderRadius: 6,
-                    border: '1px solid #c6d6ec',
-                    padding: '2px 6px',
-                    fontSize: 12,
-                  }}
                 >
                   {[3, 6, 10, 20].map((n) => (
                     <option key={n} value={n}>
@@ -179,7 +173,7 @@ function InteractivePlaygroundView() {
           </div>
         </div>
 
-        <div style={{ maxWidth: 1080 }}>
+        <div>
           <SearchBarWithPeriodicTable
             value={value}
             type={inputType}
