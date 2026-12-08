@@ -1,6 +1,6 @@
 {
   "name": "@zetamat-ai/matsci-search-periodic-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "React search bar and interactive periodic table component kit for materials science applications.",
   "license": "MIT",
   "author": "hyacinth",

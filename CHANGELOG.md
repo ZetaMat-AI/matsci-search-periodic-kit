@@ -2,6 +2,29 @@
 
 All notable changes to this package will be documented in this file.
 
+## 0.2.0 - 2026-12-08
+
+Package: `@zetamat-ai/matsci-search-periodic-kit`
+
+- **Bug Fixes & Rendering Performance**:
+  - Fix `TableFilter` category filtering mismatch (`ms-element-*` prefix) and decouple filter `id`/`value` from display `label` so localized labels never break filtering.
+  - Fix `lastAction` prop defeating `React.memo` across all 118 element buttons, stabilize `PeriodicSelectionProvider` actions and default array props, lazily mount state/detail observers, reuse `DEFAULT_ELEMENT_MAP`, and eliminate 236 unused hidden name DOM spans per table.
+  - Sync `MaterialsInput` periodic table visibility when `periodicTableMode` changes dynamically and avoid duplicate help text rendering.
+- **Internationalization, Display & Selection Controls**:
+  - Add tree-shakeable i18n presets (`PERIODIC_KIT_PRESETS`, `PERIODIC_TABLE_ZH_NAMES`, `SELECTABLE_TABLE_TEXTS_ZH_CN`, `TABLE_FILTER_TEXTS_ZH_CN`, `MODE_SWITCHER_TEXTS_ZH_CN`, `MATERIALS_INPUT_TEXTS_ZH_CN`).
+  - Add `elementNames`, `showElementName`, `showAtomicNumber`, `showDetailCard`, `defaultDisabledElements` (pass `[]` or `null` to enable all 118 elements), and `onSelectionLimitReached`.
+- **Accessibility & Keyboard Navigation**:
+  - Add roving `tabIndex` and `ArrowUp` / `ArrowDown` / `ArrowLeft` / `ArrowRight` / `Home` / `End` grid keyboard navigation on `SelectableTable` / `PeriodicTable`.
+  - Add `aria-pressed` and descriptive `aria-label` on element tiles, semantic `<button type="button">` on `TableFilter`, and semantic `<button role="tab">` on `PeriodicTableModeSwitcher`.
+- **Styling, Responsive Layout & Dark Theme**:
+  - Scope periodic table CSS with low-specificity `:where(...)`, remove all `!important` overrides and legacy dead styles, use modern `aspect-ratio: 1`, and keep Full/Compact/Mini cells square.
+  - Add built-in container-query responsive mode (`responsive` / `periodicTableResponsive`) and dark theme (`theme="dark"` / `data-theme="dark"` / `.msp-theme-dark`).
+  - Fix portaled Base UI `Dropdown` and `InputHelp` popover scoping (`msp-root` + z-index) and polish dropdown and examples menu styles.
+- **Zero External Icon Dependency & Modern Toolchain**:
+  - Replace `lucide-react` with zero-dependency inline SVG icons (`KitIcons`) and support custom icon overrides (`icons`, `wildcardIcon`, `arrowIcon`).
+  - Migrate build/test/docs toolchain to **Vite+ 1.9 (Rolldown / `vp pack`)**, **Vitest 5**, and **Storybook 11** with a top-toolbar Version Details popover and clean flat Story layouts.
+
+
 ## 0.1.0 - 2026-10-27
 
 Package: `@zetamat-ai/matsci-search-periodic-kit`
