@@ -4,7 +4,7 @@
 
 [![npm version](https://img.shields.io/npm/v/%40zetamat-ai%2Fmatsci-search-periodic-kit.svg)](https://www.npmjs.com/package/@zetamat-ai/matsci-search-periodic-kit)
 [![Live Demo](https://img.shields.io/badge/Storybook-%E5%9C%A8%E7%BA%BF%E6%BC%94%E7%A4%BA-ff4785.svg)](https://zetamat-ai.github.io/matsci-search-periodic-kit/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.zh-CN.md)
 
 `@zetamat-ai/matsci-search-periodic-kit` 是一个面向材料科学检索场景的开源 React 搜索栏与交互式元素周期表组件包。
@@ -305,5 +305,5 @@ pnpm release minor --notes-file ./release-notes.md
 
 ## 开源协议
 
-本项目基于 [MIT License](./LICENSE) 开源。
+本项目基于 [MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)（`LicenseRef-MITNC-1.0`）发布。
 部分组件设计与元素周期表数据/API 约定源自 [materialsproject/mp-react-components](https://github.com/materialsproject/mp-react-components)，请同时遵守上游仓库的许可证与声明。

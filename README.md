@@ -4,7 +4,7 @@
 
 [![npm version](https://img.shields.io/npm/v/%40zetamat-ai%2Fmatsci-search-periodic-kit.svg)](https://www.npmjs.com/package/@zetamat-ai/matsci-search-periodic-kit)
 [![Live Demo](https://img.shields.io/badge/Storybook-Live%20Demo-ff4785.svg)](https://zetamat-ai.github.io/matsci-search-periodic-kit/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
 `@zetamat-ai/matsci-search-periodic-kit` is an open-source React search bar and interactive periodic table component library built for materials science search workflows.
@@ -299,5 +299,5 @@ Please read our [Contributing Guide](./CONTRIBUTING.md) ([中文贡献指南](./
 
 ## License
 
-This project is open-sourced under the [MIT License](./LICENSE).
+This project is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE) (`LicenseRef-MITNC-1.0`).
 Portions of the component design and periodic table data/API conventions are derived from [materialsproject/mp-react-components](https://github.com/materialsproject/mp-react-components); please also respect the upstream repository's license and notices.
