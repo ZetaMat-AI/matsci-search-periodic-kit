@@ -1,73 +1,41 @@
 # @zetamat-ai/matsci-search-periodic-kit
 
-[中文](./README.zh-CN.md) | [English](./README.md)
+[English](./README.md) | [中文](./README.zh-CN.md)
 
 [![npm version](https://img.shields.io/npm/v/%40zetamat-ai%2Fmatsci-search-periodic-kit.svg)](https://www.npmjs.com/package/@zetamat-ai/matsci-search-periodic-kit)
-[![Live Demo](https://img.shields.io/badge/Storybook-%E5%9C%A8%E7%BA%BF%E6%BC%94%E7%A4%BA-ff4785.svg)](https://zetamat-ai.github.io/matsci-search-periodic-kit/)
+[![Live Demo](https://img.shields.io/badge/Storybook-Live%20Demo-ff4785.svg)](https://zetamat-ai.github.io/matsci-search-periodic-kit/)
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.zh-CN.md)
 
-`@zetamat-ai/matsci-search-periodic-kit` 是一个面向材料科学检索场景的开源 React 搜索栏与交互式元素周期表组件包。
+面向材料科学检索场景的轻量 **React** 搜索栏与交互式元素周期表组件库，支持化学式、元素列表、化学体系、材料 ID 与 SMILES 输入。
 
 - **在线 Storybook 演示**：https://zetamat-ai.github.io/matsci-search-periodic-kit/
 
-## 概览
+## 核心特性
 
-`matsci-search-periodic-kit` 为材料数据库与科研应用提供可复用的搜索输入和元素周期表组件，适用于以下场景：
-
-- 需要支持化学式、元素列表、化学体系、Material ID、SMILES 等输入方式的材料搜索框
-- 需要独立可交互的元素周期表（支持多种布局与选择模式）
-- 需要“搜索输入 + 周期表选择”联动组合工作流
-- 需要轻量、支持子路径按需导入、样式边界清晰且易于宿主覆盖主题的 CSS
-
-如果本项目对你有帮助，欢迎到 [GitHub](https://github.com/ZetaMat-AI/matsci-search-periodic-kit) 点个 **Star**，也非常欢迎提交 **Issue** 和 **Pull Request**！
-
-## 来源与致谢
-
-`@zetamat-ai/matsci-search-periodic-kit`（以及同系列组件包 [`@zetamat-ai/matsci-crystal-viewer-kit`](https://github.com/ZetaMat-AI/matsci-crystal-viewer-kit)）均是从 `matsci-ui` 中单独抽取出来的独立组件包，而 `matsci-ui` 是在 Materials Project 团队维护的 [materialsproject/mp-react-components](https://github.com/materialsproject/mp-react-components) 基础上升级优化而来。
-
-本组件包基本延续了 Materials Project（MP）的视觉风格与组件 API 设计，同时重点做了性能优化与现代化前端适配，包括：
-
-- 面向现代 React（18/19）、TypeScript、ESM、Base UI 原语与独立 npm 包交付的工程化适配
-- 清晰的子路径按需导出（`searchbar`、`periodic-table`、`composite`、`tooltip`），降低宿主打包含量
-- 作用域隔离的 CSS 变量体系（不污染全局 `:root`，不依赖 Less 构建）
-- 化学式解析、周期表交互细节优化与完整的 Vitest 自动化回归测试
-
-衷心感谢 **Materials Project（MP）团队** 及 [`mp-react-components`](https://github.com/materialsproject/mp-react-components) 的所有贡献者在材料科学前端组件生态中的奠基性开源工作。上游项目的许可、版权声明和使用边界以其仓库中的最新说明为准。
+- **多模式材料检索**：支持化学式、元素集、化学体系、材料 ID、SMILES、分子式与自由文本输入及自动识别（`MaterialsInputType`）。
+- **灵活周期表布局**：支持独立使用或与搜索栏组合（`NONE` / `TOGGLE` / `FOCUS`），内置 `FULL`、`COMPACT`、`MINI`、`MAP` 四种布局与容器查询自适应 `responsive` 模式。
+- **精细子路径按需导入**：支持 `/searchbar`、`/periodic-table`、`/composite`、`/tooltip` 与对应分片 CSS（完整压缩包约 `73 kB`）。
+- **作用域 CSS 与深色主题**：全部基础规则包裹在 `:where(...)` 且零 `!important`，Token 限定在 `.msp-theme` / `.msp-root`，内置 `theme="dark"` 深色模式。
+- **无头国际化、无障碍与零图标依赖**：支持 `texts`、`elementNames` 与开箱即用的 `PERIODIC_KIT_PRESETS`，完整方向键漫游焦点与 ARIA 语义，内置轻量内联 SVG 图标。
 
 ## 安装
 
-直接从 npm 公共仓库安装：
-
 ```bash
 pnpm add @zetamat-ai/matsci-search-periodic-kit
-# 或
-npm install @zetamat-ai/matsci-search-periodic-kit
 ```
 
-Peer Dependencies：
+Peer 依赖：`react >=18 <20`、`react-dom >=18 <20`。
 
-- `react >=18 <20`
-- `react-dom >=18 <20`
+引入完整样式表（或按子路径引入分片 CSS）：
 
-## 组件面
-
-稳定的一层对外组件包括：
-
-- `SearchBar`：仅搜索输入框
-- `PeriodicTable`：独立元素周期表
-- `SearchBarWithPeriodicTable`：搜索输入与周期表组合
-- `Tooltip`：独立 Tooltip 原语
-
-如果你需要更细粒度的集成，也可以使用较底层的导出，例如：
-
-- `MaterialsInput`
-- `SelectableTable`
-- `PeriodicTableModeSwitcher`
+```ts
+import '@zetamat-ai/matsci-search-periodic-kit/style.css';
+```
 
 ## 快速开始
 
-### 组合搜索 + 周期表
+### 组合式搜索栏 + 元素周期表
 
 ```tsx
 import { useState } from 'react';
@@ -85,9 +53,7 @@ export function Example() {
     <SearchBarWithPeriodicTable
       value={value}
       onChange={setValue}
-      onSubmit={(_event, nextValue) => {
-        console.log('submit', nextValue);
-      }}
+      onSubmit={(_event, nextValue) => console.log('submit', nextValue)}
       periodicTableMode={PeriodicTableMode.TOGGLE}
       allowedInputTypes={[
         MaterialsInputType.FORMULA,
@@ -104,16 +70,7 @@ export function Example() {
 }
 ```
 
-### 仅搜索输入
-
-```tsx
-import { SearchBar } from '@zetamat-ai/matsci-search-periodic-kit/searchbar';
-import '@zetamat-ai/matsci-search-periodic-kit/styles/tokens.css';
-import '@zetamat-ai/matsci-search-periodic-kit/styles/primitives.css';
-import '@zetamat-ai/matsci-search-periodic-kit/styles/searchbar.css';
-```
-
-### 独立周期表
+### 独立元素周期表
 
 ```tsx
 import { useState } from 'react';
@@ -134,74 +91,31 @@ export function PeriodicTableExample() {
       forceTableLayout={TableLayout.FULL}
       maxElementSelectable={6}
       onStateChange={(nextState) => {
-        setEnabledElements(
-          Array.isArray(nextState) ? nextState : nextState.enabledElements
-        );
+        setEnabledElements(Array.isArray(nextState) ? nextState : nextState.enabledElements);
       }}
     />
   );
 }
 ```
 
-## 输入与布局模式
+## 子路径导出与模式
 
-常见输入类型（`MaterialsInputType`）：
+| 子路径 | 主要导出 |
+| --- | --- |
+| `@zetamat-ai/matsci-search-periodic-kit` | 完整根导出（`SearchBarWithPeriodicTable`、`SearchBar`、`PeriodicTable`、`Tooltip` 及底层原语） |
+| `@zetamat-ai/matsci-search-periodic-kit/composite` | `SearchBarWithPeriodicTable` |
+| `@zetamat-ai/matsci-search-periodic-kit/searchbar` | `SearchBar`、`MaterialsInput` |
+| `@zetamat-ai/matsci-search-periodic-kit/periodic-table` | `PeriodicTable`、`SelectableTable`、`PeriodicTableModeSwitcher`、`PERIODIC_KIT_PRESETS` |
+| `@zetamat-ai/matsci-search-periodic-kit/tooltip` | `Tooltip` |
+| `@zetamat-ai/matsci-search-periodic-kit/style.css` | 完整样式表（或分片 `/styles/{tokens,primitives,searchbar,periodic-table,composite}.css`） |
 
-- `MaterialsInputType.FORMULA`
-- `MaterialsInputType.ELEMENTS`
-- `MaterialsInputType.CHEMICAL_SYSTEM`
-- `MaterialsInputType.MID`
-- `MaterialsInputType.SMILES`
-- `MaterialsInputType.MOLECULE_FORMULA`
-- `MaterialsInputType.TEXT`
+- **输入类型（`MaterialsInputType`）**：`FORMULA`、`ELEMENTS`、`CHEMICAL_SYSTEM`、`MID`、`SMILES`、`MOLECULE_FORMULA`、`TEXT`（注：`materialIdPrefixes` 仅用于自动识别并切换至 `MID`，手动选定后不做前缀强校验）。
+- **周期表交互模式（`PeriodicTableMode`）**：`NONE`（仅搜索框）、`TOGGLE`（按钮展开/收起）、`FOCUS`（常驻交互面板）。
+- **周期表布局（`TableLayout`）**：`FULL`、`COMPACT`、`MINI`、`MAP`。
 
-> 说明：`materialIdPrefixes` 只用于自动识别并切换到 `MaterialsInputType.MID`，不会作为 Material ID 模式本身的输入校验；显式选择 Material ID 后，前缀限制应由宿主侧处理。
+## 主题定制与国际化
 
-常见周期表交互模式（`PeriodicTableMode`）：
-
-- `PeriodicTableMode.NONE`：只显示搜索输入框
-- `PeriodicTableMode.TOGGLE`：点击按钮展开/收起周期表
-- `PeriodicTableMode.FOCUS`：将周期表作为持续可见的编辑面板
-
-常见周期表布局（`TableLayout`）：
-
-- `TableLayout.FULL`
-- `TableLayout.COMPACT`
-- `TableLayout.MINI`
-- `TableLayout.MAP`
-
-## 样式、响应式与主题定制
-
-完整样式入口：
-
-```ts
-import '@zetamat-ai/matsci-search-periodic-kit/style.css';
-```
-
-按需样式入口：
-
-- `@zetamat-ai/matsci-search-periodic-kit/styles/tokens.css`
-- `@zetamat-ai/matsci-search-periodic-kit/styles/primitives.css`
-- `@zetamat-ai/matsci-search-periodic-kit/styles/searchbar.css`
-- `@zetamat-ai/matsci-search-periodic-kit/styles/periodic-table.css`
-- `@zetamat-ai/matsci-search-periodic-kit/styles/composite.css`
-
-周期表核心样式统一使用 `:where(...)` 低权重作用域且不包含 `!important`，宿主覆盖样式无需再靠 `!important` 硬盖。设计 token 作用在包根节点上而非全局 `:root`：
-
-- 作用域选择器：`.msp-theme`、`.msp-root`、`.msp-tooltip`
-- 内置深色主题：支持 `theme="dark"` prop、`data-theme="dark"` 或 `.msp-theme-dark` / `.ms-theme-dark`
-- 内置容器查询自适应：在 `PeriodicTable` / `SelectableTable` 开启 `responsive`（或在 `SearchBarWithPeriodicTable` / `MaterialsInput` 开启 `periodicTableResponsive`）即可自适应任意宽度的侧边栏或弹窗容器
-
-常用覆盖锚点：
-
-- `data-slot="search-shell"`
-- `data-slot="periodic-panel"`
-- `data-slot="periodic-table"`
-- `data-slot="periodic-grid"`
-- `data-slot="periodic-table-filter"`
-- `data-slot="tooltip"`
-
-宿主样式覆盖示例：
+可通过作用域 CSS Token 或 `data-slot` 钩子（`search-shell`、`periodic-panel`、`periodic-table`、`periodic-grid`、`periodic-table-filter`、`tooltip`）轻松覆写样式：
 
 ```css
 .msp-theme {
@@ -215,12 +129,7 @@ import '@zetamat-ai/matsci-search-periodic-kit/style.css';
 }
 ```
 
-## 国际化（i18n）、无障碍与图标
-
-- **Headless 文案 + 可按需摇树的语言预设**：支持通过 `texts` 覆写全部文案、`elementNames` 自定义元素名称（同步作用于元素格、悬停详情卡和 `aria-label`），并按需导出开箱即用的语言预设（`PERIODIC_KIT_PRESETS`、`PERIODIC_TABLE_ZH_NAMES`、`TABLE_FILTER_TEXTS_ZH_CN` 等）。
-- **展示与选择能力可配置**：提供 `showElementName`、`showAtomicNumber`、`showDetailCard` 控制元素格与详情卡片显隐；支持 `defaultDisabledElements={[]}` 放开全部 118 个元素；提供 `onSelectionLimitReached` 回调响应上限提示。
-- **键盘导航与 ARIA**：周期表支持 roving `tabIndex` 与方向键（`ArrowUp` / `ArrowDown` / `ArrowLeft` / `ArrowRight` / `Home` / `End`）网格导航，元素与筛选按钮支持 `aria-pressed`，模式切换器采用语义化 `<button role="tab">`。
-- **零外部图标依赖**：内置图标全部为轻量内联 SVG（不再依赖 `lucide-react`），并支持通过 `icons` / `periodicTableToggleIcon` / `wildcardIcon` / `arrowIcon` 按需替换。
+快速开启深色主题、容器查询自适应、全 118 号元素可选与内置中文预设：
 
 ```tsx
 import {
@@ -238,72 +147,30 @@ import {
 />;
 ```
 
-## 体积与接入建议
+所有内置图标均为轻量内联 SVG，可通过 `icons` / `periodicTableToggleIcon` / `wildcardIcon` / `arrowIcon` 自定义替换。
 
-如果你希望宿主侧尽量轻量：
+## 来源与致谢
 
-- 只用某一个能力时，优先使用子路径导入：
-  `@zetamat-ai/matsci-search-periodic-kit/searchbar`、
-  `@zetamat-ai/matsci-search-periodic-kit/periodic-table`、
-  `@zetamat-ai/matsci-search-periodic-kit/composite`、
-  `@zetamat-ai/matsci-search-periodic-kit/tooltip`
-- 样式也尽量按最小入口引入，不一定总是使用 `style.css`
-- 只有在明确需要较完整组件集时，再用根入口
+`@zetamat-ai/matsci-search-periodic-kit`（与配套包 [`@zetamat-ai/matsci-crystal-viewer-kit`](https://github.com/ZetaMat-AI/matsci-crystal-viewer-kit)）在视觉风格与 API 约定上继承自 **Materials Project 团队** 开创的 [`materialsproject/mp-react-components`](https://github.com/materialsproject/mp-react-components)，并围绕 React 18/19、TypeScript、ESM 子路径、Base UI 原语、作用域 CSS Token 与 Vitest 回归测试进行了现代化重构。上游项目的版权声明与协议约束仍以上游仓库为准。
 
-当前打包结果的主要特征：
-
-- tarball 大小大约 `73 kB`
-- 最大的发布模块是周期表数据文件 `dist/data/periodic-table/table-v2.js`
-- 这部分体积主要是功能性数据成本，因此实际更有效的优化方式是“按入口按需使用”，而不是在包内部继续做复杂拆分
-
-## 开发命令
-
-常用命令：
+## 开发与发布
 
 ```bash
-pnpm typecheck
-pnpm test
-pnpm build
-pnpm check
-pnpm storybook
-pnpm build-storybook
-pnpm release:pack
+pnpm install
+pnpm storybook        # 启动 Storybook（端口 6007）
+pnpm check            # TypeScript + Vitest + 构建
+pnpm fmt && pnpm lint # Oxfmt & Oxlint 校验
 ```
 
-已经配置了 `prepack`，因此 `npm pack` 和 `npm publish` 时会自动先构建 `dist`，不需要手动先跑一次 `build`。
+发布通过 `pnpm release:prepare <patch|minor|major|version>` 准备版本并推送 `v<version>` tag，由 `.github/workflows/publish-npm.yml` 自动发包至 npm；私有镜像发布参考 `.env.publish.example`。
 
-## 发布
+## 生态、贡献与协议
 
-常见发布命令：
+**ZetaMat-AI** 配套开源组件库：
 
-```bash
-pnpm release:prepare patch
-pnpm release:prepare 0.2.0 --notes "Expose Tooltip entry point"
-pnpm release:publish:npm
-pnpm release:publish:mirror
-pnpm release minor --notes-file ./release-notes.md
-```
+- [`@zetamat-ai/matsci-crystal-viewer-kit`](https://github.com/ZetaMat-AI/matsci-crystal-viewer-kit) — 交互式 3D 晶体结构与声子动画查看器
+- [`@zetamat-ai/matsci-plot-kit`](https://github.com/ZetaMat-AI/matsci-plot-kit) — 材料科学图表组件库（能带/DOS、声子、力学极坐标、光学光谱、2D/3D 相图）
 
-- **开源版发布到 npm（`@zetamat-ai/matsci-search-periodic-kit`）**：推荐通过 GitHub Actions（`.github/workflows/publish-npm.yml`）自动发布——推送与 `package.json` 版本一致的 tag（如 `v0.1.0`）或在 Actions 页面手动触发。
-- **发布到自定义/私有镜像源**：复制 `.env.publish.example` 为 `.env.publish.local`（已被 `.gitignore` 忽略），配置 `MIRROR_REGISTRY`、`MIRROR_SCOPE`、`MIRROR_NPMRC` 后执行 `pnpm release:publish:mirror`。
+欢迎 **Star**、提交 **Issue** 与 **Pull Request**，详见 [中文贡献指南](./CONTRIBUTING.zh-CN.md)（[English](./CONTRIBUTING.md)）及 [CHANGELOG.md](./CHANGELOG.md)。
 
-## 参与贡献
-
-非常欢迎 **Star**、**Issue** 和 **Pull Request**！
-
-如果这个组件包对你的研究或产品有帮助，欢迎在 [GitHub 仓库](https://github.com/ZetaMat-AI/matsci-search-periodic-kit) 点个 Star 支持我们。
-
-欢迎在以下方向直接参与贡献：
-
-- bug 修复与回归测试补充
-- 文档改进与使用示例补充
-- 交互与可访问性优化
-- 性能优化
-- 国际化与多语言支持
-
-提交代码前请先阅读 [中文贡献指南](./CONTRIBUTING.zh-CN.md)（[Contributing Guide](./CONTRIBUTING.md)），了解本地开发、检查命令与 PR 规范。如果你计划引入较大的行为或 API 变更，建议先提交 [Issue](https://github.com/ZetaMat-AI/matsci-search-periodic-kit/issues) 沟通目标与兼容性影响。
-
-## 开源协议
-
-本项目基于 [MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)（`LicenseRef-MITNC-1.0`）发布。
-部分组件设计与元素周期表数据/API 约定源自 [materialsproject/mp-react-components](https://github.com/materialsproject/mp-react-components)，请同时遵守上游仓库的许可证与声明。
+本项目基于 [MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)（`LicenseRef-MITNC-1.0`）开源。部分组件设计与元素周期表数据/API 约定源自 [materialsproject/mp-react-components](https://github.com/materialsproject/mp-react-components)。
