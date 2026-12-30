@@ -1,5 +1,3 @@
-<img src="https://raw.githubusercontent.com/ZetaMat-AI/matsci-search-periodic-kit/main/docs/assets/logo.svg" width="52" height="52" align="left" alt="@zetamat-ai/matsci-search-periodic-kit logo" />
-
 # @zetamat-ai/matsci-search-periodic-kit
 
 [简体中文](./README.zh-CN.md) · [English](./README.md)

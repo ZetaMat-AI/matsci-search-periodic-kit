@@ -52,7 +52,6 @@ function resolveStorybookBuildInfo() {
 }
 
 const config: StorybookConfig = {
-  staticDirs: [path.resolve(repoRoot, '.storybook/public')],
   stories: ['../src/stories/**/*.stories.@(ts|tsx)', '../src/stories/**/*.mdx'],
   addons: ['@storybook/addon-links', '@storybook/addon-docs', '@storybook/addon-vitest'],
   framework: {
